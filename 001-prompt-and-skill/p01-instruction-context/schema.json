@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/iimvh/l2tol3/blob/main/p01-instruction-context/output.schema.json",
+  "title": "AcceptanceCriteriaExtraction",
+  "description": "Output contract cho P01: trích acceptance criteria từ ticket/user story.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "criteria"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "insufficient_evidence"]
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "given", "when", "then", "priority", "source_quote"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AC-[1-9][0-9]*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 5
+          },
+          "given": {
+            "type": ["string", "null"]
+          },
+          "when": {
+            "type": ["string", "null"]
+          },
+          "then": {
+            "type": ["string", "null"]
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["must", "should", "could", "unknown"]
+          },
+          "source_quote": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    }
+  }
+}

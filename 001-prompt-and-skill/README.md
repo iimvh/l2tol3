@@ -1,0 +1,13 @@
+# 001 - Prompt & Skill
+
+Rank 1, gồm 9 checkpoint:
+
+- P01 Instruction & context design: [p01-instruction-context](p01-instruction-context/) (đã nộp 25/12, chờ mentor chấm)
+- P02 Few-shot examples: chưa làm
+- P03 Prompt robustness: chưa làm
+- S01 Agent Skill anatomy: chưa làm
+- S03 Skill testing & safety: chưa làm
+- S04 Description & trigger engineering: chưa làm
+- S05 Skill runtime: tools, scripts & permissions: chưa làm
+- S06 Skill instructions: workflows & feedback loops: chưa làm
+- S07 Skill distribution & lifecycle: chưa làm
