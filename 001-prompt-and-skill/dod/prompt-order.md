@@ -11,7 +11,7 @@ Mình đo trực tiếp các prompt thật trong repo để kiểm thứ tự kh
 | `dod/structured-output/prompt.md` | 2933 | 2877 | 98.1% | `Trả về JSON cho <data> ở trên.` |
 | `dod/prompt-template/templates/ticket-triage.v2.md` | 1211 | 1192 | 98.4% | `</data>` (khối dữ liệu cuối prompt) |
 
-- `p02-few-shot/prompt_v2.md`: `<system>` (vai trò), `<instructions>` (luật kèm lý do), `<examples>` (8 ví dụ có `<data>`/`<output>` cố định, dài nhất đặt trước `<output_format>`), `<output_format>`, `<data>` chứa `{{DATA}}`, câu hỏi cuối. Chỉ `{{DATA}}` đổi giữa các lần gọi nên 4572/4628 byte (98.8%) là prefix ổn định, có thể cache.
+- `p02-few-shot/prompt_v2.md`: `<system>` (vai trò), `<instructions>` (luật kèm lý do), `<examples>` (5 ví dụ có `<data>`/`<output>` cố định, dài nhất đặt trước `<output_format>`), `<output_format>`, `<data>` chứa `{{DATA}}`, câu hỏi cuối. Chỉ `{{DATA}}` đổi giữa các lần gọi nên 4572/4628 byte (98.8%) là prefix ổn định, có thể cache.
 - `p03-prompt-robustness/prompt.md`: thêm `<security>` ngay sau `<system>`, vẫn giữ `<instructions>`, `<output_format>`, `<data>{{DATA}}</data>`, câu hỏi cuối; 4119/4175 byte (98.7%) tĩnh.
 - `dod/structured-output/prompt.md`: `<system>` nêu reader/purpose, `<instructions>` nêu giới hạn và lý do, `<data>{{DATA}}</data>`, câu hỏi cuối; 2877/2933 byte (98.1%) tĩnh.
 - `dod/prompt-template/templates/ticket-triage.v2.md`: `<system>`, `<instructions>`, `<data>{{REPORT}}</data>`, phần thay đổi chỉ ở cuối; 1192/1211 byte (98.4%) tĩnh.
