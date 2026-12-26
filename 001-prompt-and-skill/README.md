@@ -7,7 +7,7 @@ Rank 1, gồm 9 checkpoint:
 - P03 Prompt robustness: [p03-prompt-robustness](p03-prompt-robustness/) (đã nộp 25/12, chờ mentor chấm)
 - S01 Agent Skill anatomy: [s01-agent-skill-anatomy](s01-agent-skill-anatomy/) (đã nộp 25/12, chờ mentor chấm)
 - S03 Skill testing & safety: chưa làm
-- S04 Description & trigger engineering: chưa làm
+- S04 Description & trigger engineering: [s04-description-trigger](s04-description-trigger/) (đã nộp 25/12, chờ mentor chấm)
 - S05 Skill runtime: tools, scripts & permissions: chưa làm
 - S06 Skill instructions: workflows & feedback loops: chưa làm
 - S07 Skill distribution & lifecycle: chưa làm

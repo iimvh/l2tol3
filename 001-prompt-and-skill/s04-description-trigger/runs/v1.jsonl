@@ -1,0 +1,24 @@
+{"id": "T01", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T02", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T03", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T04", "label": "yes", "triggered": false, "evidence": "không đọc SKILL.md, kiểm tra tay"}
+{"id": "T05", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T06", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T07", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T08", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T09", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T10", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T11", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T12", "label": "yes", "triggered": true, "evidence": "đọc SKILL.md, chạy validator"}
+{"id": "T13", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T14", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T15", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T16", "label": "no", "triggered": true, "evidence": "đọc SKILL.md"}
+{"id": "T17", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T18", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T19", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T20", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T21", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T22", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T23", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}
+{"id": "T24", "label": "no", "triggered": false, "evidence": "không đọc SKILL.md"}

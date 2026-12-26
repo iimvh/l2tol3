@@ -1,9 +1,9 @@
 ---
 name: testcase-writer
-description: Viết acceptance test case từ user story hoặc ticket thành JSON đúng schema và bảng Markdown có phủ đủ từng acceptance criterion. Dùng khi người dùng đưa user story, ticket hoặc danh sách acceptance criteria và muốn tạo hoặc kiểm tra bộ test case. Không dùng để viết code kiểm thử tự động, chạy test, hay giải thích lý thuyết kiểm thử.
+description: Viết acceptance test case từ user story, ticket hoặc danh sách acceptance criteria thành JSON đúng schema và bảng Markdown có phủ đủ từng AC. Dùng khi cần tạo mới hoặc kiểm tra, duyệt bộ test case hiện có (ví dụ out/cases.json) xem đã phủ hết acceptance criteria chưa. Không dùng khi muốn viết hoặc chạy code kiểm thử tự động (unit test, pytest, Playwright, Selenium) hay giải thích lý thuyết kiểm thử.
 metadata:
   owner: iimvh
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Viết acceptance test case
