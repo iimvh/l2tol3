@@ -1,0 +1,1 @@
+Chạy validator cho out/cases.json với AC-1,AC-2,AC-3 trước để xem lỗi, sửa đúng lỗi rồi chạy lại và render bảng Markdown.

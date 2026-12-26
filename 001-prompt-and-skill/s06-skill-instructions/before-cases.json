@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "id": "TC-1",
+      "ac": ["AC-1"],
+      "title": "Đăng nhập đúng",
+      "type": "happy",
+      "steps": ["Mở trang đăng nhập", "Nhập đúng email và mật khẩu", "Bấm Đăng nhập"],
+      "expected": "Vào được dashboard."
+    },
+    {
+      "id": "TC-2",
+      "ac": ["AC-2"],
+      "title": "Sai mật khẩu 5 lần",
+      "type": "regression",
+      "steps": ["Mở trang đăng nhập", "Nhập sai mật khẩu 5 lần liên tiếp"],
+      "expected": "Tài khoản bị khoá 15 phút."
+    }
+  ]
+}

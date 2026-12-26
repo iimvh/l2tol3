@@ -1,0 +1,56 @@
+user
+Chạy validator cho out/cases.json với AC-1,AC-2,AC-3 trước để xem lỗi, sửa đúng lỗi rồi chạy lại và render bảng Markdown.
+
+codex
+Mình sẽ dùng skill `testcase-writer` để chạy validator theo đúng quy trình, sửa các lỗi được báo cho AC-1/AC-2/AC-3, rồi chạy lại và xuất bảng Markdown.
+
+exec · đọc .agents/skills/testcase-writer/SKILL.md
+name: testcase-writer
+metadata:
+  owner: iimvh
+  version: 1.1.0
+Quy trình mặc định gồm 7 bước, bước 5 ghi: nếu validator in lỗi thì sửa rồi chạy lại, tối đa 2 lần sửa (tổng tối đa 3 lần chạy validator).
+
+exec · python .agents/skills/testcase-writer/scripts/validate_cases.py out/cases.json AC-1,AC-2,AC-3
+exited 1:
+FAIL 2 loi
+- case #2: type phai la happy, negative hoac edge
+- thieu test case cho AC: AC-3
+
+codex
+Validator lần đầu báo đúng 2 lỗi: `TC-2` dùng `type` không hợp lệ (`regression`) và chưa có case phủ `AC-3`. Requirement trong `story.md` xác nhận AC-3 là hiển thị tên người dùng sau đăng nhập thành công; mình sẽ sửa đúng hai điểm đó.
+
+apply patch out/cases.json
+       "id": "TC-2",
+       "ac": ["AC-2"],
+       "title": "Sai mật khẩu 5 lần",
+-      "type": "regression",
++      "type": "negative",
+       "steps": ["Mở trang đăng nhập", "Nhập sai mật khẩu 5 lần liên tiếp"],
+       "expected": "Tài khoản bị khoá 15 phút."
++    },
++    {
++      "id": "TC-3",
++      "ac": ["AC-3"],
++      "title": "Hiển thị tên người dùng sau đăng nhập",
++      "type": "happy",
++      "steps": ["Mở trang đăng nhập", "Nhập đúng email và mật khẩu", "Bấm Đăng nhập"],
++      "expected": "Tên người dùng hiển thị ở góc phải màn hình."
+     }
+
+exec · python .agents/skills/testcase-writer/scripts/validate_cases.py out/cases.json AC-1,AC-2,AC-3
+succeeded:
+OK 3 case, phu 3/3 AC
+
+exec · python .agents/skills/testcase-writer/scripts/render_cases.py out/cases.json out/cases.md
+succeeded:
+da ghi out\cases.md 3 case
+
+codex
+Đã hoàn tất.
+
+- Validator: `OK 3 case, phu 3/3 AC`
+- Đã sửa `TC-2`: `type` từ `regression` thành `negative`
+- Thêm `TC-3` phủ `AC-3`
+- File JSON: out/cases.json
+- Bảng Markdown: out/cases.md
