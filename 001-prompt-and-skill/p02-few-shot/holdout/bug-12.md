@@ -1,0 +1,1 @@
+Trên web Chrome 121 (Windows 11), nút 'Đăng xuất' ở menu tài khoản không phản hồi. Các bước: 1) đăng nhập 2) mở menu tài khoản 3) bấm Đăng xuất. Mong đợi: về /login và xoá phiên; thực tế: menu đóng nhưng vẫn ở dashboard. Xoá cookie thì thoát được.

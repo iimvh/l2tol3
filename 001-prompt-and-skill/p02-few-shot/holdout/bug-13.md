@@ -1,0 +1,1 @@
+Trên app Android 14 (Pixel 7, app 3.8.1), không nhận được email đặt lại mật khẩu. Các bước: 1) mở app 2) bấm Quên mật khẩu 3) nhập email 4) chờ 10 phút. Mong đợi: email về trong 1 phút; thực tế: không có email, kiểm tra cả thư mục Spam. Đã thử 2 email khác nhau.

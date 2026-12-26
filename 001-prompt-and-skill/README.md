@@ -3,7 +3,7 @@
 Rank 1, gồm 9 checkpoint:
 
 - P01 Instruction & context design: [p01-instruction-context](p01-instruction-context/) (đã nộp 25/12, chờ mentor chấm)
-- P02 Few-shot examples: chưa làm
+- P02 Few-shot examples: [p02-few-shot](p02-few-shot/) (đã nộp 25/12, chờ mentor chấm)
 - P03 Prompt robustness: chưa làm
 - S01 Agent Skill anatomy: chưa làm
 - S03 Skill testing & safety: chưa làm

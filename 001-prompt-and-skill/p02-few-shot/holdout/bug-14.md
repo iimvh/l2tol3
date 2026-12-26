@@ -1,0 +1,1 @@
+Trên web Chrome 121 (Windows 11), ở trang Hoá đơn, bấm 'Tải PDF' thì file tải về luôn tên 'invoice.pdf' thay vì tên có số hoá đơn. Các bước: 1) vào /billing/invoices 2) bấm Tải PDF 3) xem tên file. Mong đợi: tên file 'HD-2026-11.pdf'; thực tế: 'invoice.pdf'. Nội dung file đúng.

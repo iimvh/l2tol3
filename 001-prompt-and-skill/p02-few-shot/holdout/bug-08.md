@@ -1,0 +1,1 @@
+Trên app iOS 17.3 (iPhone 13, app 3.8.0), push notification đơn hàng có tiêu đề 'Don hang da giao' thiếu dấu. Các bước: 1) đặt đơn 2) chờ trạng thái Đã giao 3) xem thông báo. Mong đợi: 'Đơn hàng đã giao'; thực tế: tiêu đề không dấu, nội dung bên trong đúng.

@@ -1,0 +1,1 @@
+Trên web Safari 17.2 (macOS 14.2), dòng đếm kết quả hiện 'Tìm thấy 1 Kết quả cho ...' với chữ 'Kết quả' viết hoa giữa câu. Các bước: 1) tìm 'áo thun' 2) xem dòng đếm. Mong đợi: 'Tìm thấy 1 kết quả'; thực tế: 'Tìm thấy 1 Kết quả'. Danh sách kết quả vẫn đúng.

@@ -1,0 +1,1 @@
+Trên Chrome 121 (Windows 11), trang Quản trị > Báo cáo, nút Xuất CSV tải về file trống chỉ có dòng tiêu đề. Các bước: 1) vào /admin/reports 2) chọn tháng 11 3) bấm Xuất CSV. Mong đợi: file 120 dòng; thực tế: 0 dòng, không báo lỗi. Vẫn xem bảng trên web nên đối soát tay được.

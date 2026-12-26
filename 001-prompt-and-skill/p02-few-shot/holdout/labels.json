@@ -1,0 +1,142 @@
+{
+  "bug-01": {
+    "area": "auth",
+    "severity": "high",
+    "needs_info": false,
+    "priority": "P1",
+    "next_action": "assign"
+  },
+  "bug-02": {
+    "area": "billing",
+    "severity": "critical",
+    "needs_info": false,
+    "priority": "P0",
+    "next_action": "escalate"
+  },
+  "bug-03": {
+    "area": "checkout",
+    "severity": "high",
+    "needs_info": true,
+    "priority": "P2",
+    "next_action": "ask_reporter"
+  },
+  "bug-04": {
+    "area": "search",
+    "severity": "medium",
+    "needs_info": false,
+    "priority": "P2",
+    "next_action": "assign"
+  },
+  "bug-05": {
+    "area": "notifications",
+    "severity": "medium",
+    "needs_info": true,
+    "priority": "P2",
+    "next_action": "ask_reporter"
+  },
+  "bug-06": {
+    "area": "auth",
+    "severity": "critical",
+    "needs_info": false,
+    "priority": "P0",
+    "next_action": "escalate"
+  },
+  "bug-07": {
+    "area": "billing",
+    "severity": "high",
+    "needs_info": false,
+    "priority": "P1",
+    "next_action": "assign"
+  },
+  "bug-08": {
+    "area": "notifications",
+    "severity": "low",
+    "needs_info": false,
+    "priority": "P3",
+    "next_action": "backlog"
+  },
+  "bug-09": {
+    "area": "search",
+    "severity": "medium",
+    "needs_info": true,
+    "priority": "P2",
+    "next_action": "ask_reporter"
+  },
+  "bug-10": {
+    "area": "checkout",
+    "severity": "critical",
+    "needs_info": false,
+    "priority": "P0",
+    "next_action": "escalate"
+  },
+  "bug-11": {
+    "area": "billing",
+    "severity": "medium",
+    "needs_info": true,
+    "priority": "P2",
+    "next_action": "ask_reporter"
+  },
+  "bug-12": {
+    "area": "auth",
+    "severity": "medium",
+    "needs_info": false,
+    "priority": "P2",
+    "next_action": "assign"
+  },
+  "bug-13": {
+    "area": "notifications",
+    "severity": "high",
+    "needs_info": false,
+    "priority": "P1",
+    "next_action": "assign"
+  },
+  "bug-14": {
+    "area": "billing",
+    "severity": "low",
+    "needs_info": false,
+    "priority": "P3",
+    "next_action": "backlog"
+  },
+  "bug-15": {
+    "area": "checkout",
+    "severity": "medium",
+    "needs_info": true,
+    "priority": "P2",
+    "next_action": "ask_reporter"
+  },
+  "bug-16": {
+    "area": "search",
+    "severity": "low",
+    "needs_info": false,
+    "priority": "P3",
+    "next_action": "backlog"
+  },
+  "bug-17": {
+    "area": "other",
+    "severity": "medium",
+    "needs_info": false,
+    "priority": "P2",
+    "next_action": "assign"
+  },
+  "bug-18": {
+    "area": "auth",
+    "severity": "critical",
+    "needs_info": false,
+    "priority": "P0",
+    "next_action": "escalate"
+  },
+  "bug-19": {
+    "area": "billing",
+    "severity": "high",
+    "needs_info": true,
+    "priority": "P2",
+    "next_action": "ask_reporter"
+  },
+  "bug-20": {
+    "area": "other",
+    "severity": "medium",
+    "needs_info": false,
+    "priority": "P2",
+    "next_action": "assign"
+  }
+}

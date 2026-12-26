@@ -1,0 +1,1 @@
+Trên web (Firefox 121, Ubuntu 22.04), sau khi đăng nhập tài khoản A rồi mở /orders thì danh sách đơn lại là của tài khoản B. Các bước: 1) đăng nhập A 2) mở /orders 3) nhấn F5. Mong đợi: đơn của A; thực tế: hiện tên và đơn của B. Thử 2 lần đều vậy.

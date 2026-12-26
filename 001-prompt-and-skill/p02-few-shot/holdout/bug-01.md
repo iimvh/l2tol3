@@ -1,0 +1,1 @@
+Trên Chrome 121 (Windows 11), đăng nhập đúng mật khẩu nhưng bị đá về trang /login ngay sau khi vào dashboard. Các bước: 1) mở /login 2) nhập email và mật khẩu 3) bấm Đăng nhập 4) chờ 2 giây. Mong đợi: ở lại dashboard; thực tế: quay lại /login kèm 'Phiên hết hạn'. Lần nào cũng vậy.

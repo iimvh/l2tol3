@@ -1,0 +1,1 @@
+Bị trừ tiền 2 lần 2.990.000đ khi gia hạn gói Pro, hoá đơn chỉ ghi 1 lần. Các bước: 1) vào trang Gói 2) bấm Gia hạn 3) thanh toán bằng thẻ 4) xem lịch sử ngân hàng. Mong đợi: 1 giao dịch; thực tế: 2 giao dịch, đơn ORD-5512 vẫn 'Đang xử lý'. Môi trường: Chrome 120 trên macOS 14.2.

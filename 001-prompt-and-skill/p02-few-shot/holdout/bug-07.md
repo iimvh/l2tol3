@@ -1,0 +1,1 @@
+Trên web Firefox 121 (Ubuntu 22.04), đổi gói Starter lên Team báo lỗi 500 sau khi bấm Xác nhận. Các bước: 1) vào /billing/plan 2) chọn Team 3) bấm Xác nhận. Mong đợi: gói đổi sang Team; thực tế: trang trắng 'Lỗi hệ thống', gói vẫn Starter. Không còn cách nào đổi gói.

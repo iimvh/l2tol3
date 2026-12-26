@@ -1,0 +1,1 @@
+Trên web Chrome 122 (Windows 10), trang đặt lại mật khẩu hiển thị token và email trên thanh địa chỉ (?token=...&email=...). Các bước: 1) mở link đặt lại 2) nhập mật khẩu mới 3) bấm Lưu 4) nhìn thanh địa chỉ. Mong đợi: token không lộ ra URL; thực tế: URL chứa đầy đủ token và email, có thể copy gửi người khác.

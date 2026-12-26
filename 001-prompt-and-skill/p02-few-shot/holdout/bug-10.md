@@ -1,0 +1,1 @@
+Trên web Safari 17.2 (macOS 14.2), bấm 'Đặt hàng' một lần thì tạo 3 đơn trùng nhau cho cùng giỏ hàng, bị trừ tiền 3 lần. Các bước: 1) thêm 2 sản phẩm 2) bấm Đặt hàng một lần 3) chờ 10 giây 4) mở Lịch sử đơn. Mong đợi: 1 đơn; thực tế: 3 đơn trùng, 3 lần thanh toán. Tài khoản: buyer11@example.com.

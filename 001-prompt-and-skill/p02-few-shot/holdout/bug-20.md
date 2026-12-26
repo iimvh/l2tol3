@@ -1,0 +1,1 @@
+Trên web Chrome 121 (Windows 11), ở Hồ sơ > Địa chỉ, bấm Lưu địa chỉ mới thì báo 'Đã lưu' nhưng danh sách địa chỉ không đổi, phải tải lại trang mới thấy. Các bước: 1) vào /account/addresses 2) bấm Thêm địa chỉ 3) nhập thông tin và Lưu 4) xem danh sách. Mong đợi: địa chỉ mới hiện ngay; thực tế: danh sách vẫn như cũ. F5 thì thấy đúng địa chỉ mới.

@@ -1,0 +1,1 @@
+Trên web Chrome 121 (Windows 11), ở trang kết quả tìm kiếm, chọn sắp xếp 'Giá tăng dần' thì thứ tự vẫn lộn xộn. Các bước: 1) tìm 'bàn phím' 2) chọn sắp xếp Giá tăng dần. Mong đợi: giá từ thấp đến cao; thực tế: giá 890k đứng trước 250k. Bỏ sắp xếp và tự lọc giá thì vẫn tìm được món cần.
