@@ -8,6 +8,6 @@ Rank 1, gồm 9 checkpoint:
 - S01 Agent Skill anatomy: [s01-agent-skill-anatomy](s01-agent-skill-anatomy/) (đã nộp 25/12, chờ mentor chấm)
 - S03 Skill testing & safety: [s03-skill-testing-safety](s03-skill-testing-safety/) (đã nộp 25/12, chờ mentor chấm)
 - S04 Description & trigger engineering: [s04-description-trigger](s04-description-trigger/) (đã nộp 25/12, chờ mentor chấm)
-- S05 Skill runtime: tools, scripts & permissions: chưa làm
+- S05 Skill runtime: tools, scripts & permissions: [s05-skill-runtime](s05-skill-runtime/) (đã nộp 25/12, chờ mentor chấm)
 - S06 Skill instructions: workflows & feedback loops: chưa làm
 - S07 Skill distribution & lifecycle: chưa làm
