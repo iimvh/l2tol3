@@ -1,0 +1,124 @@
+[
+{
+  "name": "search_issues",
+  "description": "Tìm issue theo từ khoá trong mã, tiêu đề, mô tả và nhãn, có thể lọc theo trạng thái.\nDùng khi chưa biết mã issue hoặc cần danh sách theo chủ đề, trạng thái.\nKhông dùng khi đã biết mã issue và chỉ cần trạng thái hiện tại; khi đó gọi get_issue_status.\nTrả về các issue khớp (id, title, status, priority, assignee, updated), sắp theo mức ưu tiên rồi ngày cập nhật; không khớp thì trả về danh sách rỗng.",
+  "inputSchema": {
+    "properties": {
+      "query": {
+        "description": "Từ khoá tìm trong mã, tiêu đề, mô tả và nhãn, không phân biệt hoa thường. Để trống nếu chỉ lọc theo status.",
+        "title": "Query",
+        "type": "string"
+      },
+      "status": {
+        "anyOf": [
+          {
+            "enum": [
+              "open",
+              "in_progress",
+              "closed"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Lọc theo trạng thái: open, in_progress hoặc closed. Bỏ trống để tìm mọi trạng thái.",
+        "title": "Status"
+      },
+      "limit": {
+        "default": 5,
+        "description": "Số issue tối đa trả về (1-20), mặc định 5.",
+        "maximum": 20,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object",
+    "title": "search_issuesArguments"
+  }
+},
+{
+  "name": "get_issue_status",
+  "description": "Lấy trạng thái hiện tại của một issue khi đã biết mã.\nDùng khi người dùng hỏi một issue cụ thể đang ở trạng thái nào, ai đang xử lý, mức ưu tiên ra sao.\nKhông dùng khi chỉ có từ khoá hoặc mô tả; gọi search_issues trước để tìm mã.\nTrả về id, title, status, priority, assignee, updated và bình luận mới nhất. Mã sai định dạng hoặc không tồn tại sẽ trả is_error kèm cách sửa.",
+  "inputSchema": {
+    "properties": {
+      "issue_id": {
+        "description": "Mã issue dạng PAY-###, ví dụ PAY-102.",
+        "title": "Issue Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "issue_id"
+    ],
+    "type": "object",
+    "title": "get_issue_statusArguments"
+  }
+},
+{
+  "name": "update_issue_status",
+  "description": "Đổi trạng thái một issue sang open, in_progress hoặc closed.\nDùng khi người dùng yêu cầu rõ ràng việc cập nhật trạng thái, ví dụ \"đóng PAY-101 giúp mình\".\nKhông dùng khi người dùng chỉ hỏi thông tin; không tự đổi trạng thái để trả lời câu hỏi.\nTrả về issue sau khi cập nhật (kèm ghi chú nếu có). Cần quyền write:issues.",
+  "inputSchema": {
+    "properties": {
+      "issue_id": {
+        "description": "Mã issue dạng PAY-###, ví dụ PAY-101.",
+        "title": "Issue Id",
+        "type": "string"
+      },
+      "status": {
+        "description": "Trạng thái mới: open, in_progress hoặc closed.",
+        "enum": [
+          "open",
+          "in_progress",
+          "closed"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "note": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Ghi chú tuỳ chọn, sẽ được thêm làm bình luận mới.",
+        "title": "Note"
+      }
+    },
+    "required": [
+      "issue_id",
+      "status"
+    ],
+    "type": "object",
+    "title": "update_issue_statusArguments"
+  }
+},
+{
+  "name": "delete_issue",
+  "description": "Xoá hẳn một issue theo mã. Thao tác không hoàn tác được.\nChỉ dùng khi người dùng yêu cầu xoá rõ ràng một issue cụ thể.\nKhông dùng để đóng issue; dùng update_issue_status với status=\"closed\".\nTrả về id issue đã xoá. Cần quyền admin:issues.",
+  "inputSchema": {
+    "properties": {
+      "issue_id": {
+        "description": "Mã issue dạng PAY-### cần xoá.",
+        "title": "Issue Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "issue_id"
+    ],
+    "type": "object",
+    "title": "delete_issueArguments"
+  }
+}
+]

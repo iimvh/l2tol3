@@ -1,0 +1,168 @@
+[
+  {
+    "id": "PAY-101",
+    "title": "Thanh toán thẻ bị treo ở bước xác thực 3DS",
+    "status": "in_progress",
+    "priority": "high",
+    "assignee": "Trần Minh Anh",
+    "reporter": "Lê Thu Hà",
+    "labels": ["payment", "3ds", "customer-reported"],
+    "created": "2026-12-18",
+    "updated": "2026-12-24",
+    "description": "Khách hàng báo sau khi nhập OTP, màn hình quay vòng ở bước xác thực 3DS trên Safari iOS. Log gateway cho thấy request authenticate trả timeout sau 30 giây. Tái hiện được trên 2 tài khoản thử nghiệm.",
+    "comments": [
+      {"author": "Trần Minh Anh", "date": "2026-12-22", "text": "Đã lấy HAR từ khách hàng, nghi callback 3DS trả chậm do NAT gateway."},
+      {"author": "Lê Thu Hà", "date": "2026-12-24", "text": "Đã trả lời khách hàng, hẹn theo dõi thêm 2 ngày."}
+    ]
+  },
+  {
+    "id": "PAY-102",
+    "title": "Hoàn tiền bị ghi nhận hai lần cho đơn đã huỷ",
+    "status": "in_progress",
+    "priority": "urgent",
+    "assignee": "Phạm Quốc Bảo",
+    "reporter": "Nguyễn Thị Mai",
+    "labels": ["refund", "duplicate", "billing"],
+    "created": "2026-12-20",
+    "updated": "2026-12-24",
+    "description": "Với đơn hàng bị huỷ sau khi thanh toán thành công, hệ thống tạo hai lệnh hoàn tiền trong cùng một giây. Một số khách hàng đã nhận đủ tiền hai lần. Phạm vi ảnh hưởng: 7 đơn trong ngày 19/12, gateway hoàn tiền của ngân hàng đối tác.",
+    "comments": [
+      {"author": "Phạm Quốc Bảo", "date": "2026-12-23", "text": "Nguyên nhân do job huỷ đơn và webhook payment.failed cùng gọi refund. Đang thêm khoá idempotency theo order_id."},
+      {"author": "Nguyễn Thị Mai", "date": "2026-12-24", "text": "Đã đối chiếu 7 đơn, cần kế toán thu hồi 3 đơn chưa tất toán."}
+    ]
+  },
+  {
+    "id": "PAY-103",
+    "title": "Webhook thanh toán thành công retry quá 5 lần",
+    "status": "open",
+    "priority": "high",
+    "assignee": null,
+    "reporter": "Đỗ Văn Hùng",
+    "labels": ["webhook", "retry"],
+    "created": "2026-12-21",
+    "updated": "2026-12-23",
+    "description": "Webhook báo payment.succeeded tới merchant bị timeout 10 giây rồi retry 5 lần liên tiếp thay vì backoff. Merchant đối tác phản ánh nhận trùng sự kiện và phải tự dedupe.",
+    "comments": []
+  },
+  {
+    "id": "PAY-104",
+    "title": "Trang hoá đơn hiển thị sai đơn vị tiền tệ với khách EU",
+    "status": "open",
+    "priority": "medium",
+    "assignee": "Lê Thu Hà",
+    "reporter": "Nguyễn Thị Mai",
+    "labels": ["invoice", "currency", "eu"],
+    "created": "2026-12-21",
+    "updated": "2026-12-22",
+    "description": "Hoá đơn PDF của khách hàng khu vực EU hiển thị EUR nhưng số tiền lại lấy theo USD. Lỗi xảy ra từ sau bản phát hành 2026-12-15 khi bảng tỷ giá được cache theo ngày.",
+    "comments": []
+  },
+  {
+    "id": "PAY-105",
+    "title": "Chiến dịch mã giảm giá tháng 12 không áp dụng cho ví điện tử",
+    "status": "open",
+    "priority": "medium",
+    "assignee": null,
+    "reporter": "Trần Minh Anh",
+    "labels": ["promotion", "wallet"],
+    "created": "2026-12-22",
+    "updated": "2026-12-22",
+    "description": "Mã giảm giá T12WALLET được cấu hình cho thẻ và chuyển khoản nhưng khi chọn ví điện tử thì báo mã không hợp lệ. Kiểm tra lại điều kiện method trong promotion service.",
+    "comments": []
+  },
+  {
+    "id": "PAY-106",
+    "title": "Đối soát cuối ngày lệch 3 giao dịch do múi giờ",
+    "status": "open",
+    "priority": "high",
+    "assignee": "Đỗ Văn Hùng",
+    "reporter": "Phạm Quốc Bảo",
+    "labels": ["reconciliation", "timezone"],
+    "created": "2026-12-22",
+    "updated": "2026-12-23",
+    "description": "Báo cáo đối soát cuối ngày cắt giao dịch theo UTC trong khi báo cáo của ngân hàng cắt theo giờ Việt Nam, làm 3 giao dịch gần nửa đêm bị lệch sang ngày hôm sau.",
+    "comments": []
+  },
+  {
+    "id": "PAY-107",
+    "title": "Lỗi 500 khi tạo payout cho tài khoản ngân hàng mới",
+    "status": "in_progress",
+    "priority": "urgent",
+    "assignee": "Phạm Quốc Bảo",
+    "reporter": "Lê Thu Hà",
+    "labels": ["payout", "bank-account"],
+    "created": "2026-12-19",
+    "updated": "2026-12-24",
+    "description": "Người bán thêm tài khoản ngân hàng lần đầu rồi bấm rút tiền thì nhận lỗi 500. Log cho thấy mã ngân hàng mới chưa có trong bảng danh mục, nhưng API trả lỗi chung thay vì thông báo cần xác minh tài khoản.",
+    "comments": [
+      {"author": "Phạm Quốc Bảo", "date": "2026-12-24", "text": "Đã tái hiện trên staging, đang bổ sung mapping mã ngân hàng và thông báo lỗi rõ hơn."}
+    ]
+  },
+  {
+    "id": "PAY-108",
+    "title": "Chuỗi chuyển tiền nội bộ không ghi log request id",
+    "status": "open",
+    "priority": "low",
+    "assignee": "Trần Minh Anh",
+    "reporter": "Đỗ Văn Hùng",
+    "labels": ["observability", "logging"],
+    "created": "2026-12-23",
+    "updated": "2026-12-23",
+    "description": "Các service transfer không truyền request id sang nhau nên khi tra log lỗi phải ghép thủ công theo số tiền và thời điểm. Đề xuất truyền header x-request-id xuyên suốt.",
+    "comments": []
+  },
+  {
+    "id": "PAY-109",
+    "title": "Trang cài đặt phương thức thanh toán không lưu thẻ mặc định",
+    "status": "closed",
+    "priority": "medium",
+    "assignee": "Lê Thu Hà",
+    "reporter": "Trần Minh Anh",
+    "labels": ["settings", "saved-card"],
+    "created": "2026-12-16",
+    "updated": "2026-12-19",
+    "description": "Khi người dùng chọn một thẻ làm mặc định trên trang cài đặt, lựa chọn không được lưu lại. Đã sửa do thiếu gọi API cập nhật preference.",
+    "comments": [
+      {"author": "Lê Thu Hà", "date": "2026-12-19", "text": "Đã kiểm tra trên staging và production, thẻ mặc định lưu đúng."}
+    ]
+  },
+  {
+    "id": "PAY-110",
+    "title": "Tăng timeout gọi cổng thanh toán từ 10s lên 20s",
+    "status": "closed",
+    "priority": "low",
+    "assignee": "Đỗ Văn Hùng",
+    "reporter": "Phạm Quốc Bảo",
+    "labels": ["gateway", "timeout"],
+    "created": "2026-12-15",
+    "updated": "2026-12-18",
+    "description": "Các giao dịch quốc tế thường phản hồi sau 8 đến 12 giây, vượt ngưỡng timeout cũ nên bị hủy. Đã tăng timeout lên 20 giây cho endpoint authorize và theo dõi tỷ lệ timeout trong 2 ngày.",
+    "comments": []
+  },
+  {
+    "id": "PAY-111",
+    "title": "Cảnh báo tỷ lệ thất bại thanh toán vượt 5% qua đêm",
+    "status": "open",
+    "priority": "urgent",
+    "assignee": "Trần Minh Anh",
+    "reporter": "Hệ thống giám sát",
+    "labels": ["alert", "payment", "on-call"],
+    "created": "2026-12-24",
+    "updated": "2026-12-24",
+    "description": "Cảnh báo tự động lúc 02:15 cho thấy tỷ lệ giao dịch thất bại của cổng thẻ nội địa lên 7.8% trong 30 phút. Phần lớn là lỗi timeout từ đối tác. Cần kiểm tra biểu đồ lỗi theo ngân hàng phát hành.",
+    "comments": []
+  },
+  {
+    "id": "PAY-112",
+    "title": "Trang hoá đơn PDF in sai mã số thuế công ty",
+    "status": "closed",
+    "priority": "medium",
+    "assignee": "Nguyễn Thị Mai",
+    "reporter": "Lê Thu Hà",
+    "labels": ["invoice", "tax", "pdf"],
+    "created": "2026-12-14",
+    "updated": "2026-12-17",
+    "description": "Mẫu hoá đơn PDF dùng mã số thuế cũ. Đã cập nhật lại thông tin pháp lý của công ty trong cấu hình mẫu và phát hành lại bản in cho các hoá đơn bị sai.",
+    "comments": []
+  }
+]
