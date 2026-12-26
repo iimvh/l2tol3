@@ -1,0 +1,6 @@
+| ID | AC | Loai | Tieu de | Cac buoc | Ket qua mong doi |
+|---|---|---|---|---|---|
+| TC-1 | AC-1 | happy | Đăng nhập bằng email và mật khẩu đúng | 1. Mở màn hình đăng nhập<br>2. Nhập email hợp lệ đã đăng ký<br>3. Nhập đúng mật khẩu tương ứng<br>4. Nhấn nút Đăng nhập | Người dùng đăng nhập thành công và được chuyển đến dashboard. |
+| TC-2 | AC-2 | negative | Khóa tài khoản sau 5 lần nhập sai mật khẩu liên tiếp | 1. Mở màn hình đăng nhập<br>2. Nhập email hợp lệ đã đăng ký<br>3. Nhập sai mật khẩu và nhấn Đăng nhập; lặp lại đủ 5 lần liên tiếp | Sau lần thứ 5, tài khoản bị khóa và người dùng không thể đăng nhập trong 15 phút; hệ thống hiển thị thông báo tài khoản bị khóa. |
+| TC-3 | AC-2 | edge | Tài khoản có thể đăng nhập lại sau khi hết 15 phút khóa | 1. Thực hiện 5 lần đăng nhập liên tiếp với mật khẩu sai để khóa tài khoản<br>2. Chờ đủ 15 phút kể từ thời điểm tài khoản bị khóa<br>3. Nhập email hợp lệ và mật khẩu đúng<br>4. Nhấn nút Đăng nhập | Tài khoản được mở khóa sau 15 phút và người dùng đăng nhập thành công vào dashboard. |
+| TC-4 | AC-3 | happy | Hiển thị tên người dùng sau khi đăng nhập thành công | 1. Đăng nhập bằng email và mật khẩu đúng<br>2. Quan sát góc phải màn hình dashboard | Tên của người dùng đang đăng nhập được hiển thị ở góc phải màn hình. |

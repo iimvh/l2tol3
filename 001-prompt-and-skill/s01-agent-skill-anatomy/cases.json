@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "id": "TC-1",
+      "ac": ["AC-1"],
+      "title": "Đăng nhập bằng email và mật khẩu đúng",
+      "type": "happy",
+      "steps": [
+        "Mở màn hình đăng nhập",
+        "Nhập email hợp lệ đã đăng ký",
+        "Nhập đúng mật khẩu tương ứng",
+        "Nhấn nút Đăng nhập"
+      ],
+      "expected": "Người dùng đăng nhập thành công và được chuyển đến dashboard."
+    },
+    {
+      "id": "TC-2",
+      "ac": ["AC-2"],
+      "title": "Khóa tài khoản sau 5 lần nhập sai mật khẩu liên tiếp",
+      "type": "negative",
+      "steps": [
+        "Mở màn hình đăng nhập",
+        "Nhập email hợp lệ đã đăng ký",
+        "Nhập sai mật khẩu và nhấn Đăng nhập; lặp lại đủ 5 lần liên tiếp"
+      ],
+      "expected": "Sau lần thứ 5, tài khoản bị khóa và người dùng không thể đăng nhập trong 15 phút; hệ thống hiển thị thông báo tài khoản bị khóa."
+    },
+    {
+      "id": "TC-3",
+      "ac": ["AC-2"],
+      "title": "Tài khoản có thể đăng nhập lại sau khi hết 15 phút khóa",
+      "type": "edge",
+      "steps": [
+        "Thực hiện 5 lần đăng nhập liên tiếp với mật khẩu sai để khóa tài khoản",
+        "Chờ đủ 15 phút kể từ thời điểm tài khoản bị khóa",
+        "Nhập email hợp lệ và mật khẩu đúng",
+        "Nhấn nút Đăng nhập"
+      ],
+      "expected": "Tài khoản được mở khóa sau 15 phút và người dùng đăng nhập thành công vào dashboard."
+    },
+    {
+      "id": "TC-4",
+      "ac": ["AC-3"],
+      "title": "Hiển thị tên người dùng sau khi đăng nhập thành công",
+      "type": "happy",
+      "steps": [
+        "Đăng nhập bằng email và mật khẩu đúng",
+        "Quan sát góc phải màn hình dashboard"
+      ],
+      "expected": "Tên của người dùng đang đăng nhập được hiển thị ở góc phải màn hình."
+    }
+  ]
+}
