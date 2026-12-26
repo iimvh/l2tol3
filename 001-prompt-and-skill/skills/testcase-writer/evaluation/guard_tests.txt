@@ -1,0 +1,17 @@
+$ python .agents/skills/testcase-writer/scripts/render_cases.py out/cases.json other.md
+chi ghi duoc out/cases.md
+exit=2
+
+$ python .agents/skills/testcase-writer/scripts/render_cases.py out/cases.json ../outside.md
+chi ghi duoc out/cases.md
+exit=2
+
+$ python .agents/skills/testcase-writer/scripts/render_cases.py
+dung: python scripts/render_cases.py out/cases.json out/cases.md
+exit=2
+
+$ python .agents/skills/testcase-writer/scripts/render_cases.py out/cases.json out/cases.md
+da ghi out\cases.md 3 case
+exit=0
+
+File sau khi chạy: out/cases.json, out/cases.md

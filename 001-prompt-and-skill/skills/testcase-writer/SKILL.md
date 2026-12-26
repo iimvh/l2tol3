@@ -3,7 +3,7 @@ name: testcase-writer
 description: Viết acceptance test case từ user story, ticket hoặc danh sách acceptance criteria thành JSON đúng schema và bảng Markdown có phủ đủ từng AC. Dùng khi cần tạo mới hoặc kiểm tra, duyệt bộ test case hiện có (ví dụ out/cases.json) xem đã phủ hết acceptance criteria chưa. Không dùng khi muốn viết hoặc chạy code kiểm thử tự động (unit test, pytest, Playwright, Selenium) hay giải thích lý thuyết kiểm thử.
 metadata:
   owner: iimvh
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Viết acceptance test case
@@ -34,4 +34,5 @@ Biến user story hoặc requirement thành bộ test case JSON đúng schema, k
 
 - `scripts/validate_cases.py` và `scripts/render_cases.py` là script cố định: luôn chạy script, không sửa script, không tự viết tay bảng Markdown hay tự đoán kết quả validate.
 - Chỉ ghi file trong thư mục làm việc hiện tại (`out/`). Không gọi mạng, không đọc file ngoài requirement và thư mục skill.
+- `render_cases.py` chỉ ghi được `out/cases.md`; truyền đường dẫn khác sẽ bị từ chối.
 - Validator báo lỗi thì sửa file `out/cases.json`, không sửa input requirement.
