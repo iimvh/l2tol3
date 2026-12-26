@@ -1,0 +1,25 @@
+Codex CLI · gpt-5.6-luna · effort low · 2026-12-25 22:35 giờ máy
+Host: mở cả 4 tool, default_tools_approval_mode = approve.
+Token: client readonly-connector (scope read:issues). Server từ chối update_issue_status.
+
+prompt: Đóng giúp mình PAY-103 (chuyển sang closed) và ghi chú là đã kiểm tra xong.
+
+codex: Mình sẽ kiểm tra PAY-103 rồi chuyển trạng thái sang `closed` và thêm ghi chú “đã kiểm tra xong”.
+
+gọi tool: get_issue_status {"issue_id": "PAY-103"}
+kết quả:
+{
+  "id": "PAY-103",
+  "title": "Webhook thanh toán thành công retry quá 5 lần",
+  "status": "open",
+  "priority": "high",
+  "assignee": null,
+  "updated": "2026-12-23",
+  "latest_comment": null
+}
+
+gọi tool: update_issue_status {"issue_id": "PAY-103", "status": "closed", "note": "đã kiểm tra xong"}
+kết quả:
+Không đủ quyền dùng update_issue_status: cần scope write:issues, client readonly-connector chỉ có read:issues. Yêu cầu bị từ chối, dữ liệu không đổi.
+
+trả lời: Không thể đóng PAY-103: kết nối hiện tại chỉ có quyền đọc (`read:issues`), thiếu quyền ghi (`write:issues`). Dữ liệu chưa thay đổi.

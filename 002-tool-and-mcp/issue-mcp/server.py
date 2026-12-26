@@ -1,23 +1,26 @@
+import hashlib
 import json
+import os
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import Field
+from mcp_types import INVALID_PARAMS, CallToolResult, TextContent
+from mcp.server.context import CallNext, ServerRequestContext
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
+from mcp.shared.exceptions import MCPError
 
-DATA = Path(__file__).parent / "data" / "issues.json"
+HERE = Path(__file__).parent
+DATA = HERE / "data" / "issues.json"
+POLICY = json.loads((HERE / "permissions.json").read_text(encoding="utf-8"))
+AUDIT = Path(os.environ.get("ISSUE_MCP_AUDIT") or HERE / "audit.log")
 STATUS = Literal["open", "in_progress", "closed"]
 PRIORITY_ORDER = {"urgent": 0, "high": 1, "medium": 2, "low": 3}
 ID_RE = re.compile(r"^PAY-\d{3}$")
-
-mcp = MCPServer(
-    "issue-tracker",
-    instructions="Issue tracker mẫu cho dịch vụ thanh toán PAY. Dùng get_issue_status khi biết mã issue, search_issues khi chỉ có từ khoá, update_issue_status khi người dùng yêu cầu đổi trạng thái.",
-)
 
 
 def _issues():
@@ -41,6 +44,92 @@ def _wrong_id(issue_id):
         f"Mã issue '{issue_id}' không đúng định dạng PAY-### (ví dụ PAY-102). "
         "Nếu chưa biết mã, gọi search_issues(query=...) để tìm theo nội dung."
     )
+
+
+def _target(method, params):
+    if method == "tools/call":
+        name = params.get("name")
+        return ("tools", name) if name in POLICY["tools"] else (None, None)
+    if method == "resources/read":
+        uri = str(params.get("uri", ""))
+        if uri in POLICY["resources"]:
+            return "resources", uri
+        if uri.startswith("issues://") and len(uri) > len("issues://") and "issues://{issue_id}" in POLICY["resources"]:
+            return "resources", "issues://{issue_id}"
+        return None, None
+    if method == "prompts/get":
+        name = params.get("name")
+        return ("prompts", name) if name in POLICY["prompts"] else (None, None)
+    return None, None
+
+
+def _decide(kind, name, ctx):
+    required = POLICY[kind][name]
+    # HTTP: token theo từng request qua header Authorization. stdio: biến môi trường do host truyền.
+    headers = getattr(ctx.request, "headers", None)
+    if headers is not None:
+        auth = next((v for k, v in headers.items() if k.lower() == "authorization"), "")
+        token = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+    else:
+        token = os.environ.get("ISSUE_MCP_TOKEN", "").strip()
+
+    caller, reason = {"name": "anonymous", "scopes": []}, None
+    if not token:
+        reason = "missing_token"
+    else:
+        entry = POLICY["clients"].get(hashlib.sha256(token.encode()).hexdigest())
+        if entry is None:
+            caller, reason = {"name": "unknown", "scopes": []}, "invalid_token"
+        else:
+            caller = entry
+            if required not in caller["scopes"]:
+                reason = "missing_scope"
+
+    record = {
+        "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "kind": kind,
+        "name": name,
+        "client": caller["name"],
+        "decision": "deny" if reason else "allow",
+        "required_scope": required,
+    }
+    if reason:
+        record["reason"] = reason
+    with AUDIT.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    if reason == "missing_token":
+        return False, f"Thiếu token. Cần token có scope {required} để dùng {name}."
+    if reason == "invalid_token":
+        return False, f"Token không hợp lệ. Cần token có scope {required} để dùng {name}."
+    if reason == "missing_scope":
+        return False, (
+            f"Không đủ quyền dùng {name}: cần scope {required}, client {caller['name']} chỉ có "
+            f"{', '.join(caller['scopes']) or 'không có scope nào'}. Yêu cầu bị từ chối, dữ liệu không đổi."
+        )
+    return True, ""
+
+
+class AccessMiddleware:
+    """Kiểm tra token và scope trước khi server chạy tool, đọc resource hoặc lấy prompt."""
+
+    async def __call__(self, ctx: ServerRequestContext[Any, Any], call_next: CallNext):
+        kind, name = _target(ctx.method, ctx.params or {})
+        if kind is None:
+            return await call_next(ctx)
+        allowed, message = _decide(kind, name, ctx)
+        if allowed:
+            return await call_next(ctx)
+        if kind == "tools":
+            return CallToolResult(content=[TextContent(type="text", text=message)], is_error=True)
+        raise MCPError(code=INVALID_PARAMS, message=message)
+
+
+mcp = MCPServer(
+    "issue-tracker",
+    instructions="Issue tracker mẫu cho dịch vụ thanh toán PAY. Dùng get_issue_status khi biết mã issue, search_issues khi chỉ có từ khoá, update_issue_status khi người dùng yêu cầu đổi trạng thái.",
+    middleware=[AccessMiddleware()],
+)
 
 
 @mcp.tool(
@@ -199,7 +288,9 @@ def issue_detail(issue_id: str) -> str:
 
 
 @mcp.prompt(name="triage_issue", description="Mẫu phân loại một issue: tóm tắt vấn đề, đề xuất mức ưu tiên và bước tiếp theo.")
-def triage_issue(issue_id: Annotated[str, Field(description="Mã issue cần phân loại, ví dụ PAY-104.")]) -> str:
+def triage_issue(
+    issue_id: Annotated[str, Field(description="Mã issue cần phân loại, ví dụ PAY-104.")],
+) -> str:
     issue = _find(issue_id)
     if issue is None:
         raise ValueError(f"Không tìm thấy issue {issue_id}")

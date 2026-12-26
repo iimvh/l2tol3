@@ -1,0 +1,49 @@
+Kiểm tra token trong trace (2026-12-25)
+
+Token demo trong demo-tokens.txt đối chiếu với sha256 trong ../issue-mcp/permissions.json:
+- readonly-connector: sha256 589e4f16b208... khớp policy key
+- triage-writer: sha256 f41f72cdb9b5... khớp policy key
+- issue-admin: sha256 68b7836f4ec5... khớp policy key
+
+File trace đã quét (31):
+- 002-tool-and-mcp/t03-mcp-permissions/logs/audit.jsonl
+- 002-tool-and-mcp/t03-mcp-permissions/logs/host-allow.txt
+- 002-tool-and-mcp/t03-mcp-permissions/logs/host-ask-denied.txt
+- 002-tool-and-mcp/t03-mcp-permissions/logs/host-deny-delete.txt
+- 002-tool-and-mcp/t03-mcp-permissions/logs/http-bearer.txt
+- 002-tool-and-mcp/t03-mcp-permissions/logs/scope-checks.txt
+- 002-tool-and-mcp/t03-mcp-permissions/logs/server-deny-delete.txt
+- 002-tool-and-mcp/t03-mcp-permissions/logs/server-deny-update.txt
+- 002-tool-and-mcp/t03-mcp-permissions/logs/temp-copy.txt
+- .tmp/t03-work/audit-http.jsonl
+- .tmp/t03-work/audit-stdio.jsonl
+- .tmp/t03-work/probe-http.txt
+- .tmp/t03-work/probe-stdio.txt
+- .tmp/t03-work/probe-temp.txt
+- .tmp/t03-work/run-allow.err
+- .tmp/t03-work/run-allow.jsonl
+- .tmp/t03-work/run-allow.meta
+- .tmp/t03-work/run-ask.err
+- .tmp/t03-work/run-ask.jsonl
+- .tmp/t03-work/run-ask.meta
+- .tmp/t03-work/run-deny.err
+- .tmp/t03-work/run-deny.jsonl
+- .tmp/t03-work/run-deny.meta
+- .tmp/t03-work/run-server-delete.err
+- .tmp/t03-work/run-server-delete.jsonl
+- .tmp/t03-work/run-server-delete.meta
+- .tmp/t03-work/run-server-update.err
+- .tmp/t03-work/run-server-update.jsonl
+- .tmp/t03-work/run-server-update.meta
+- .tmp/t02-work/search.jsonl
+- .tmp/t02-work/search.meta
+
+Số lần token xuất hiện trong các file trên:
+- readonly-connector (demo-ro-t...): 0
+- triage-writer (demo-wr-t...): 0
+- issue-admin (demo-adm-...): 0
+- tổng: 0 lần
+
+Audit server (logs/audit.jsonl): 5 dòng, 3 allow, 2 deny; client ghi theo tên: readonly-connector; không có token.
+- deny: delete_issue · client readonly-connector · thiếu admin:issues (missing_scope)
+- deny: update_issue_status · client readonly-connector · thiếu write:issues (missing_scope)

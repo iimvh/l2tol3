@@ -1,2 +1,4 @@
 .opencode
 .tmp
+002-tool-and-mcp/issue-mcp/audit.log
+__pycache__/

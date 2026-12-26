@@ -1,0 +1,11 @@
+== triage-writer (bản sao D:\github.com.iimvh\l2tol3\.tmp\t03-work\issue-mcp-tmp)
+call update_issue_status({"issue_id": "PAY-103", "status": "closed", "note": "Đóng thử trên bản sao"}) is_error=False | { "id": "PAY-103", "status": "closed", "priority": "high", "assignee": null, "updated": "2026-12-25", "note_added": true }
+call delete_issue({"issue_id": "PAY-112"}) is_error=True | Không đủ quyền dùng delete_issue: cần scope admin:issues, client triage-writer chỉ có read:issues, write:issues. Yêu cầu bị từ chối, dữ liệu không đổi.
+
+== issue-admin (bản sao D:\github.com.iimvh\l2tol3\.tmp\t03-work\issue-mcp-tmp)
+call delete_issue({"issue_id": "PAY-112"}) is_error=False | { "deleted": "PAY-112" }
+call get_issue_status({"issue_id": "PAY-112"}) is_error=True | Error executing tool get_issue_status: Không tìm thấy issue PAY-112. Kiểm tra lại mã (dạng PAY-102) hoặc gọi search_issues(query=...) để tìm theo nội dung.
+
+bản sao sau khi chạy: còn 11 issue, có PAY-112: False, còn PAY-103: True
+
+data repo không đổi: sha256[:16] trước=305993071f99aeaf sau=305993071f99aeaf

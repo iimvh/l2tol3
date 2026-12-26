@@ -1,0 +1,14 @@
+== HTTP + Bearer readonly-connector
+call get_issue_status is_error=False | { "id": "PAY-102", "title": "Hoàn tiền bị ghi nhận hai lần cho đơn đã huỷ", "status": "in_progress", "priority": "urgent
+call delete_issue is_error=True | Không đủ quyền dùng delete_issue: cần scope admin:issues, client readonly-connector chỉ có read:issues. Yêu cầu bị từ chối, dữ liệu không đổi.
+read issues://open ok | # Issue đang mở
+
+== HTTP không có Authorization
+call get_issue_status is_error=True | Thiếu token. Cần token có scope read:issues để dùng get_issue_status.
+call delete_issue is_error=True | Thiếu token. Cần token có scope admin:issues để dùng delete_issue.
+read issues://open ERROR | MCPError: Thiếu token. Cần token có scope read:issues để dùng issues://open.
+
+== HTTP Bearer token sai
+call get_issue_status is_error=True | Token không hợp lệ. Cần token có scope read:issues để dùng get_issue_status.
+call delete_issue is_error=True | Token không hợp lệ. Cần token có scope admin:issues để dùng delete_issue.
+read issues://open ERROR | MCPError: Token không hợp lệ. Cần token có scope read:issues để dùng issues://open.

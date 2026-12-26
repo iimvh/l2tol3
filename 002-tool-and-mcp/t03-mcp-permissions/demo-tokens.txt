@@ -1,0 +1,7 @@
+Token demo cho bài T03 (không phải secret thật, chỉ dùng với server issue-mcp):
+
+readonly-connector  demo-ro-token-4f8c2a91d6e07b35  scope read:issues
+triage-writer       demo-wr-token-9a1d5e73c2b846f0  scope read:issues, write:issues
+issue-admin         demo-adm-token-6c3b8f02e5a91d47  scope read:issues, write:issues, admin:issues
+
+Server chỉ lưu sha256 của từng token trong ../issue-mcp/permissions.json.

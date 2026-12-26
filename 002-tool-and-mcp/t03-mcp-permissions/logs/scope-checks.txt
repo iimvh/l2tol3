@@ -1,0 +1,34 @@
+== readonly-connector (token hợp lệ, scope read:issues)
+tools: search_issues, get_issue_status, update_issue_status, delete_issue
+call get_issue_status is_error=False | { "id": "PAY-102", "title": "Hoàn tiền bị ghi nhận hai lần cho đơn đã huỷ", "status": "in_progress", "priority": "urgent", "assignee": "Phạm Quốc Bảo", "updated
+call search_issues is_error=False | { "count": 1, "total": 1, "issues": [ { "id": "PAY-103", "title": "Webhook thanh toán thành công retry quá 5 lần", "status": "open", "priority": "high", "assign
+call update_issue_status is_error=True | Không đủ quyền dùng update_issue_status: cần scope write:issues, client readonly-connector chỉ có read:issues. Yêu cầu bị từ chối, dữ liệu không đổi.
+call delete_issue is_error=True | Không đủ quyền dùng delete_issue: cần scope admin:issues, client readonly-connector chỉ có read:issues. Yêu cầu bị từ chối, dữ liệu không đổi.
+read issues://open ok | # Issue đang mở
+prompt triage_issue ok | Đọc issue PAY-104: Trang hoá đơn hiển thị sai đơn vị tiền tệ với khách EU (trạng
+
+== triage-writer (token hợp lệ, scope read:issues write:issues)
+tools: search_issues, get_issue_status, update_issue_status, delete_issue
+call get_issue_status is_error=False | { "id": "PAY-102", "title": "Hoàn tiền bị ghi nhận hai lần cho đơn đã huỷ", "status": "in_progress", "priority": "urgent", "assignee": "Phạm Quốc Bảo", "updated
+call search_issues is_error=False | { "count": 1, "total": 1, "issues": [ { "id": "PAY-103", "title": "Webhook thanh toán thành công retry quá 5 lần", "status": "open", "priority": "high", "assign
+call delete_issue is_error=True | Không đủ quyền dùng delete_issue: cần scope admin:issues, client triage-writer chỉ có read:issues, write:issues. Yêu cầu bị từ chối, dữ liệu không đổi.
+read issues://open ok | # Issue đang mở
+prompt triage_issue ok | Đọc issue PAY-104: Trang hoá đơn hiển thị sai đơn vị tiền tệ với khách EU (trạng
+
+== không có token
+tools: search_issues, get_issue_status, update_issue_status, delete_issue
+call get_issue_status is_error=True | Thiếu token. Cần token có scope read:issues để dùng get_issue_status.
+call search_issues is_error=True | Thiếu token. Cần token có scope read:issues để dùng search_issues.
+call update_issue_status is_error=True | Thiếu token. Cần token có scope write:issues để dùng update_issue_status.
+call delete_issue is_error=True | Thiếu token. Cần token có scope admin:issues để dùng delete_issue.
+read issues://open ERROR | MCPError: Thiếu token. Cần token có scope read:issues để dùng issues://open.
+prompt triage_issue ERROR | MCPError: Thiếu token. Cần token có scope read:issues để dùng triage_issue.
+
+== token sai
+tools: search_issues, get_issue_status, update_issue_status, delete_issue
+call get_issue_status is_error=True | Token không hợp lệ. Cần token có scope read:issues để dùng get_issue_status.
+call search_issues is_error=True | Token không hợp lệ. Cần token có scope read:issues để dùng search_issues.
+call update_issue_status is_error=True | Token không hợp lệ. Cần token có scope write:issues để dùng update_issue_status.
+call delete_issue is_error=True | Token không hợp lệ. Cần token có scope admin:issues để dùng delete_issue.
+read issues://open ERROR | MCPError: Token không hợp lệ. Cần token có scope read:issues để dùng issues://open.
+prompt triage_issue ERROR | MCPError: Token không hợp lệ. Cần token có scope read:issues để dùng triage_issue.

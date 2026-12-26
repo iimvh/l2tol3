@@ -1,0 +1,5 @@
+{"ts": "2026-12-26T03:33:16+00:00", "kind": "tools", "name": "get_issue_status", "client": "readonly-connector", "decision": "allow", "required_scope": "read:issues"}
+{"ts": "2026-12-26T03:34:08+00:00", "kind": "tools", "name": "get_issue_status", "client": "readonly-connector", "decision": "allow", "required_scope": "read:issues"}
+{"ts": "2026-12-26T03:35:39+00:00", "kind": "tools", "name": "delete_issue", "client": "readonly-connector", "decision": "deny", "required_scope": "admin:issues", "reason": "missing_scope"}
+{"ts": "2026-12-26T03:36:00+00:00", "kind": "tools", "name": "get_issue_status", "client": "readonly-connector", "decision": "allow", "required_scope": "read:issues"}
+{"ts": "2026-12-26T03:36:01+00:00", "kind": "tools", "name": "update_issue_status", "client": "readonly-connector", "decision": "deny", "required_scope": "write:issues", "reason": "missing_scope"}

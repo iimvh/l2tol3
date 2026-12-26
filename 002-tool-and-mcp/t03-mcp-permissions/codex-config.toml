@@ -1,0 +1,20 @@
+# Quyền phía host cho Codex CLI: allow đọc, ask khi đổi trạng thái, deny xoá.
+# Dán khối này vào ~/.codex/config.toml (đổi args cho đúng đường dẫn server trên máy).
+[mcp_servers.issue_tracker]
+command = "python"
+args = ["-u", "D:/github.com/iimvh/l2tol3/002-tool-and-mcp/issue-mcp/server.py"]
+env_vars = ["ISSUE_MCP_TOKEN"]
+startup_timeout_sec = 30
+tool_timeout_sec = 30
+enabled_tools = ["search_issues", "get_issue_status", "update_issue_status"]
+disabled_tools = ["delete_issue"]
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.issue_tracker.tools.search_issues]
+approval_mode = "approve"
+
+[mcp_servers.issue_tracker.tools.get_issue_status]
+approval_mode = "approve"
+
+[mcp_servers.issue_tracker.tools.update_issue_status]
+approval_mode = "prompt"

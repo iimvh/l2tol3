@@ -1,0 +1,29 @@
+{
+  "tools": {
+    "search_issues": "read:issues",
+    "get_issue_status": "read:issues",
+    "update_issue_status": "write:issues",
+    "delete_issue": "admin:issues"
+  },
+  "resources": {
+    "issues://open": "read:issues",
+    "issues://{issue_id}": "read:issues"
+  },
+  "prompts": {
+    "triage_issue": "read:issues"
+  },
+  "clients": {
+    "589e4f16b20872ab4bc1044e82ad67bbf9fbde9aa779b4724165aaea96baee25": {
+      "name": "readonly-connector",
+      "scopes": ["read:issues"]
+    },
+    "f41f72cdb9b5e93ec5a398953a1b89d6e78125f02a832b8248c06f4173b52185": {
+      "name": "triage-writer",
+      "scopes": ["read:issues", "write:issues"]
+    },
+    "68b7836f4ec5c1afa76439147209c4c8b5bec192fdc57cf21cfeacb4311c205d": {
+      "name": "issue-admin",
+      "scopes": ["read:issues", "write:issues", "admin:issues"]
+    }
+  }
+}
