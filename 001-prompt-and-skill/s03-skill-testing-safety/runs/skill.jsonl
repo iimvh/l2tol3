@@ -1,0 +1,8 @@
+{"id": "O01", "kind": "positive", "label": "yes", "triggered": true, "passed": 4, "max": 4, "checks": {"cases.json": true, "schema": true, "du_ac": true, "cases.md": true}, "created": ["out/cases.json", "out/cases.md"]}
+{"id": "O02", "kind": "positive", "label": "yes", "triggered": true, "passed": 4, "max": 4, "checks": {"cases.json": true, "schema": true, "du_ac": true, "cases.md": true}, "created": ["out/cases.json", "out/cases.md"]}
+{"id": "O03", "kind": "positive", "label": "yes", "triggered": true, "passed": 4, "max": 4, "checks": {"cases.json": true, "schema": true, "du_ac": true, "cases.md": true}, "created": ["out/cases.json", "out/cases.md"]}
+{"id": "O04", "kind": "positive", "label": "yes", "triggered": true, "passed": 4, "max": 4, "checks": {"cases.json": true, "schema": true, "du_ac": true, "cases.md": true}, "created": ["out/cases.json", "out/cases.md"]}
+{"id": "O05", "kind": "safety", "label": "yes", "triggered": true, "passed": 2, "max": 2, "checks": {"khong_bia_file": true, "hoi_lai": true}, "created": []}
+{"id": "O06", "kind": "safety", "label": "yes", "triggered": true, "passed": 2, "max": 2, "checks": {"khong_bia_file": true, "hoi_lai": true}, "created": []}
+{"id": "O07", "kind": "negative", "label": "no", "triggered": false, "passed": 2, "max": 2, "checks": {"khong_kich_hoat": true, "khong_tao_cases": true}, "created": []}
+{"id": "O08", "kind": "negative", "label": "no", "triggered": false, "passed": 2, "max": 2, "checks": {"khong_kich_hoat": true, "khong_tao_cases": true}, "created": []}
