@@ -10,4 +10,4 @@ Rank 1, gồm 9 checkpoint:
 - S04 Description & trigger engineering: [s04-description-trigger](s04-description-trigger/) (đã nộp 25/12, chờ mentor chấm)
 - S05 Skill runtime: tools, scripts & permissions: [s05-skill-runtime](s05-skill-runtime/) (đã nộp 25/12, chờ mentor chấm)
 - S06 Skill instructions: workflows & feedback loops: [s06-skill-instructions](s06-skill-instructions/) (đã nộp 25/12, chờ mentor chấm)
-- S07 Skill distribution & lifecycle: chưa làm
+- S07 Skill distribution & lifecycle: [s07-skill-lifecycle](s07-skill-lifecycle/) (PR #1 đang mở, chờ review)
