@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "id": "TC-1",
+      "ac": ["AC-1", "AC-3"],
+      "title": "Đăng nhập bằng email và hiển thị tên người dùng",
+      "type": "happy",
+      "steps": [
+        "Mở màn hình đăng nhập.",
+        "Nhập email hợp lệ đã đăng ký và mật khẩu đúng.",
+        "Nhấn nút đăng nhập."
+      ],
+      "expected": "Người dùng được chuyển vào dashboard và thấy tên của mình ở góc phải màn hình."
+    },
+    {
+      "id": "TC-2",
+      "ac": ["AC-2"],
+      "title": "Khóa tài khoản sau 5 lần nhập sai mật khẩu liên tiếp",
+      "type": "negative",
+      "steps": [
+        "Mở màn hình đăng nhập.",
+        "Nhập email hợp lệ đã đăng ký và mật khẩu sai, sau đó thực hiện đăng nhập 5 lần liên tiếp.",
+        "Thử đăng nhập lại bằng đúng email với mật khẩu đúng trong thời gian 15 phút kể từ lần sai thứ 5."
+      ],
+      "expected": "Sau lần nhập sai thứ 5, tài khoản bị khóa trong 15 phút; mọi lần đăng nhập tiếp theo trong khoảng thời gian này không vào được dashboard, kể cả khi dùng mật khẩu đúng."
+    }
+  ]
+}

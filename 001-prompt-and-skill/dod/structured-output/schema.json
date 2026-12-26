@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcceptanceCriteriaExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "criteria"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "cannot_extract"]
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "given", "when", "then", "priority", "source_quote"],
+        "properties": {
+          "id": {"type": "string"},
+          "description": {"type": "string"},
+          "given": {"type": "string"},
+          "when": {"type": "string"},
+          "then": {"type": "string"},
+          "priority": {"type": "string", "enum": ["must", "should", "could", "unknown"]},
+          "source_quote": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Đã hoàn tất bằng skill `testcase-writer`.
+
+- Validator: `OK 2 case, phủ 3/3 AC`
+- JSON: [out/cases.json](D:\github.com.iimvh\l2tol3\.tmp\dod-work\s02-host\out\cases.json)
+- Markdown: [out/cases.md](D:\github.com.iimvh\l2tol3\.tmp\dod-work\s02-host\out\cases.md)

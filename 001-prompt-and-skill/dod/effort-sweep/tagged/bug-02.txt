@@ -1,0 +1,2 @@
+<thinking>Giao dịch bị trừ tiền hai lần trong khi hoá đơn chỉ ghi một lần, thuộc lỗi thanh toán nghiêm trọng. Báo cáo có đủ bước tái hiện, kết quả mong đợi/thực tế và môi trường; đơn vẫn đang xử lý nên cần báo ngay người trực.</thinking>
+<answer>{"area":"billing","severity":"critical","needs_info":false,"priority":"P0","next_action":"escalate"}</answer>

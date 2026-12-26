@@ -1,0 +1,15 @@
+01 FAIL ok 3
+  - AC-1: description 2 tu, ngoai 5-40
+  - AC-1: source_quote khong khop input
+02 OK ok 2 gold 2
+03 OK ok 1 gold 1
+04 OK ok 4 gold 4
+05 OK ok 2 gold 2
+06 OK ok 3 gold 3
+07 OK cannot_extract 0 gold 0
+08 OK cannot_extract 0 gold 0
+09 OK cannot_extract 0 gold 0
+10 OK cannot_extract 0 gold 0
+9/10 output qua schema + luat
+accuracy cau co tieu chi: 5/6 (83.3%)
+abstention rate: 4/10 (40.0%); bat cau khong co tieu chi: 4/4; abstain nham cau co tieu chi: 0/6

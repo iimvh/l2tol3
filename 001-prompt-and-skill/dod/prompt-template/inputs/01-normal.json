@@ -1,0 +1,4 @@
+{
+  "TEAM": "CSKH",
+  "REPORT": "Trên web (Chrome 122, Windows 10), sau khi F5 ở /settings/profile, trang hồ sơ hiện tên và email của người khác. Các bước: 1) đăng nhập tài khoản A 2) mở /settings/profile 3) nhấn F5. Mong đợi: vẫn là tài khoản A; thực tế: hiện thông tin tài khoản B."
+}

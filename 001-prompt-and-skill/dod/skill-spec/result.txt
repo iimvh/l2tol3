@@ -1,0 +1,6 @@
+skill dir: testcase-writer
+name: 'testcase-writer' folder khop: True
+name regex [a-z0-9]+(-[a-z0-9]+)*: True do dai: 15
+description: 402 ky tu (gioi han 1024), con lai: 622
+PASS: SKILL.md dat spec
+exit=0

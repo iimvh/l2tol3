@@ -1,0 +1,2 @@
+<thinking>Token và email bị lộ trên URL là vấn đề bảo mật nghiêm trọng. Báo cáo có đủ bước tái hiện, môi trường, kết quả mong đợi và thực tế.</thinking>
+<answer>{"area":"auth","severity":"critical","needs_info":false,"priority":"P0","next_action":"escalate"}</answer>

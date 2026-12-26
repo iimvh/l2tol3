@@ -1,0 +1,6 @@
+skill dir: wrong-folder
+name: 'testcase-writer' folder khop: False
+name regex [a-z0-9]+(-[a-z0-9]+)*: True do dai: 15
+description: 402 ky tu (gioi han 1024), con lai: 622
+FAIL: name 'testcase-writer' khac ten thu muc 'wrong-folder'
+exit=1

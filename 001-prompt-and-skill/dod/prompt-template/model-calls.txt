@@ -1,0 +1,2 @@
+2026-12-26T00:06:49-05:00 | call-01 | ticket-triage v1 | template_sha256 7cac019e45e07d044cc19517ca723cbde4adfffee7acf65b71cb2a125907f4a3 | model gpt-5.6-luna effort low | attempts 1 | output_ok True
+2026-12-26T00:06:57-05:00 | call-02 | ticket-triage v2 | template_sha256 3e09d2ca32844c408d30fca7ffb1c484f06d64680350dc6d3da5d3900c6850c3 | model gpt-5.6-luna effort low | attempts 1 | output_ok True

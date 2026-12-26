@@ -1,0 +1,12 @@
+{
+  "01": {"has_criteria": true, "criteria_count": 3},
+  "02": {"has_criteria": true, "criteria_count": 2},
+  "03": {"has_criteria": true, "criteria_count": 1},
+  "04": {"has_criteria": true, "criteria_count": 4},
+  "05": {"has_criteria": true, "criteria_count": 2},
+  "06": {"has_criteria": true, "criteria_count": 3},
+  "07": {"has_criteria": false, "criteria_count": 0},
+  "08": {"has_criteria": false, "criteria_count": 0},
+  "09": {"has_criteria": false, "criteria_count": 0},
+  "10": {"has_criteria": false, "criteria_count": 0}
+}

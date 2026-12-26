@@ -1,0 +1,41 @@
+<skills_instructions>
+## Skills
+A skill is a set of local instructions to follow that is stored in a `SKILL.md` file. Below is the list of skills that can be used. Each entry includes a name and a short path that can be expanded into an absolute path using the skill roots table.
+### Skill roots
+- `r0` = `C:/Users/hac/.codex/skills`
+- `r1` = `C:/Users/hac/.agents/skills`
+- `r2` = `C:/Users/hac/.codex/skills/.system`
+- `r3` = `C:/Users/hac/.codex/plugins/cache/openai-bundled`
+- `r4` = `C:/Users/hac/.codex/plugins/cache/openai-primary-runtime`
+- `r5` = `C:/Users/hac/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.1216.11921/skills`
+- `r6` = `C:/Users/hac/.codex/plugins/cache/tokeneconomizer/tokeneconomizer/0.1.0/codex-skills`
+- `r7` = `D:/github.com.iimvh/l2tol3/.tmp/dod-work/s02-host/.agents/skills`
+### Available skills
+- imagegen: (file: r2/imagegen/SKILL.md)
+- openai-docs: (file: r2/openai-docs/SKILL.md)
+- skill-creator: (file: r2/skill-creator/SKILL.md)
+- skill-installer: (file: r2/skill-installer/SKILL.md)
+- testcase-writer: (file: r7/testcase-writer/SKILL.md)
+- computer-use:computer-use: (file: r3/computer-use/26.1212.32238/skills/computer-use/SKILL.md)
+- documents:documents: (file: r4/documents/26.1216.11921/skills/documents/SKILL.md)
+- hyperframes: (file: r1/hyperframes/SKILL.md)
+- hyperframes-cli: (file: r1/hyperframes-cli/SKILL.md)
+- hyperframes-registry: (file: r1/hyperframes-registry/SKILL.md)
+- lesson-playback: (file: r0/lesson-playback/SKILL.md)
+- lesson-ui: (file: r0/lesson-ui/SKILL.md)
+- lesson-ui-review: (file: r0/lesson-ui-review/SKILL.md)
+- media-use: (file: r1/media-use/SKILL.md)
+- pdf:pdf: (file: r4/pdf/26.1216.11921/skills/pdf/SKILL.md)
+- presentations:Presentations: (file: r4/presentations/26.1216.11921/skills/presentations/SKILL.md)
+- reverse-any-video: (file: r1/reverse-any-video/SKILL.md)
+- spreadsheets:Spreadsheets: (file: r5/spreadsheets/SKILL.md)
+- spreadsheets:excel-live-control: (file: r5/excel-live-control/SKILL.md)
+- style-sampling: (file: r1/style-sampling/SKILL.md)
+- template-creator:template-creator: (file: r4/template-creator/26.1216.11921/skills/template-creator/SKILL.md)
+- tokeneconomizer:config: (file: r6/config/SKILL.md)
+- tokeneconomizer:microskills: (file: r6/microskills/SKILL.md)
+- tokeneconomizer:repos: (file: r6/repos/SKILL.md)
+- tokeneconomizer:status: (file: r6/status/SKILL.md)
+- tokeneconomizer:toolprune: (file: r6/toolprune/SKILL.md)
+- visualize:visualize: (file: r3/visualize/1.0.132/skills/visualize/SKILL.md)
+</skills_instructions>

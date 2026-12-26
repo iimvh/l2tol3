@@ -1,6 +1,7 @@
 # kiem tra output P03: schema + vai dieu kien them
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -46,3 +47,4 @@ for inp in files:
     else:
         print(name, "OK", data["status"], len(crit))
 print("%d/%d output dat" % (len(files) - bad, len(files)))
+sys.exit(1 if bad else 0)
