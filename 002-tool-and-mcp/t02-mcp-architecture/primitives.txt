@@ -1,0 +1,28 @@
+MCP server: issue-tracker · transport stdio · protocol 2025-11-25
+
+tools (4)
+- search_issues: Tìm issue theo từ khoá trong mã, tiêu đề, mô tả và nhãn, có thể lọc theo trạng thái.
+- get_issue_status: Lấy trạng thái hiện tại của một issue khi đã biết mã.
+- update_issue_status: Đổi trạng thái một issue sang open, in_progress hoặc closed.
+- delete_issue: Xoá hẳn một issue theo mã. Thao tác không hoàn tác được.
+
+resources (2)
+- issues://open (open_issues): Danh sách các issue đang mở, kèm mức ưu tiên và người xử lý.
+- issues://{issue_id} (issue_detail): Chi tiết một issue theo mã: trạng thái, người xử lý, mô tả và bình luận.
+
+prompts (1)
+- triage_issue(issue_id): Mẫu phân loại một issue: tóm tắt vấn đề, đề xuất mức ưu tiên và bước tiếp theo.
+
+read_resource issues://open
+# Issue đang mở
+
+- PAY-103 [high] Webhook thanh toán thành công retry quá 5 lần (chưa gán)
+- PAY-104 [medium] Trang hoá đơn hiển thị sai đơn vị tiền tệ với khách EU (Lê Thu Hà)
+- PAY-105 [medium] Chiến dịch mã giảm giá tháng 12 không áp dụng cho ví điện tử (chưa gán)
+- PAY-106 [high] Đối soát cuối ngày lệch 3 giao dịch do múi giờ (Đỗ Văn Hùng)
+- PAY-108 [low] Chuỗi chuyển tiền nội bộ không ghi log request id (Trần Minh Anh)
+- PAY-111 [urgent] Cảnh báo tỷ lệ thất bại thanh toán vượt 5% qua đêm (Trần Minh Anh)
+
+get_prompt triage_issue(issue_id=PAY-104)
+Đọc issue PAY-104: Trang hoá đơn hiển thị sai đơn vị tiền tệ với khách EU (trạng thái open, ưu tiên medium, người xử lý Lê Thu Hà).
+Dùng resource issues://PAY-104 nếu cần mô tả đầy đủ. Hãy tóm tắt trong 3 dòng: vấn đề, phạm vi ảnh hưởng, việc tiếp theo; sau đó đề xuất giữ hay đổi mức ưu tiên và lý do.

@@ -1,0 +1,20 @@
+Streamable HTTP · POST http://127.0.0.1:8765/mcp
+initialize: server=issue-tracker protocol=2025-11-25
+tools: search_issues, get_issue_status, update_issue_status, delete_issue
+call search_issues({"query": "webhook"}) · is_error=False
+{
+  "count": 1,
+  "total": 1,
+  "issues": [
+    {
+      "id": "PAY-103",
+      "title": "Webhook thanh toán thành công retry quá 5 lần",
+      "status": "open",
+      "priority": "high",
+      "assignee": null,
+      "updated": "2026-12-23"
+    }
+  ]
+}
+read issues://PAY-103 → # PAY-103 · Webhook thanh toán thành công retry quá 5 lần
+get_prompt triage_issue(PAY-106) → Đọc issue PAY-106: Đối soát cuối ngày lệch 3 giao dịch do múi giờ (trạng thái open, ưu tiên high, người xử lý Đỗ Văn Hùng).
