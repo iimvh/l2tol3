@@ -1,0 +1,8 @@
+- **Quan sát:** Commit `8f3c2a1` đổi `config/retry.json` trên staging, `max_retries` từ 5 xuống 0 — `changes/deploy.md:3`.
+- **Quan sát:** Không thay đổi code xử lý timeout tại `services/payments` — `changes/deploy.md:4`.
+- **Quan sát:** Thay đổi được áp dụng trước khi chạy job CI `pay-204` — `changes/deploy.md:6`.
+- **Quan sát:** Người duyệt là `on-call payments` — `changes/deploy.md:5`.
+- **Quan sát:** Thời điểm/phạm vi được ghi nhận là deploy ngày 2026-12-27 và môi trường staging — `changes/deploy.md:1,3`.
+- **Suy luận:** Thành phần bị tác động trực tiếp là cấu hình retry của staging; code payments không bị tác động — `changes/deploy.md:3-4`.
+- **Quan sát:** File không ghi chú rollback hoặc known issue — `changes/deploy.md:1-6`.
+- **Quan sát:** File không nêu sự cố vận hành hay liên hệ trực tiếp nào với `pay-204`; thiếu bằng chứng để xác định — `changes/deploy.md:1-6`.

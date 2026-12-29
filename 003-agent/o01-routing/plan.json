@@ -1,0 +1,18 @@
+{
+  "pattern": "orchestrator_workers",
+  "justification": "Ba tệp cung cấp các góc nhìn độc lập (log CI, cấu hình retry, và thay đổi triển khai); chia thành các worker riêng giúp đọc và trích xuất bằng chứng song song, sau đó điều phối viên tổng hợp nguyên nhân gốc và bước tiếp theo.",
+  "workers": [
+    {
+      "id": "ci",
+      "brief": "Mục tiêu: phân tích bằng chứng sự cố pay-204 trong logs/ci.log. File cần đọc: logs/ci.log. Output cần trả về: timeline liên quan, lỗi/triệu chứng quan sát được, job hoặc bước thất bại, và các manh mối có thể liên quan đến nguyên nhân gốc; trích dẫn dòng hoặc đoạn log cụ thể. Điều kiện dừng: dừng sau khi đã đọc toàn bộ file và ghi nhận các bằng chứng liên quan, không suy đoán vượt quá nội dung log."
+    },
+    {
+      "id": "retry",
+      "brief": "Mục tiêu: kiểm tra cơ chế retry và các tham số có thể ảnh hưởng đến pay-204. File cần đọc: config/retry.json. Output cần trả về: cấu trúc cấu hình, giá trị retry/backoff/timeout hoặc giới hạn liên quan, hành vi suy ra trực tiếp từ cấu hình, và các điểm bất thường; nêu rõ trường hoặc dòng làm căn cứ. Điều kiện dừng: dừng sau khi đã đọc toàn bộ file và mô tả đúng cấu hình, không kết luận nguyên nhân nếu chưa có bằng chứng từ file."
+    },
+    {
+      "id": "deploy",
+      "brief": "Mục tiêu: phân tích thay đổi triển khai liên quan đến pay-204 và đối chiếu các rủi ro vận hành được ghi nhận. File cần đọc: changes/deploy.md. Output cần trả về: các thay đổi, thời điểm/phạm vi nếu có, thành phần bị tác động, ghi chú rollback hoặc known issue, cùng các liên hệ rõ ràng với sự cố; trích dẫn đoạn làm căn cứ. Điều kiện dừng: dừng sau khi đã đọc toàn bộ file và tách riêng quan sát với suy luận, không tự bịa kết quả hoặc dữ kiện ngoài file."
+    }
+  ]
+}

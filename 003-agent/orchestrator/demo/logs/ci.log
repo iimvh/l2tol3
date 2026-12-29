@@ -1,0 +1,10 @@
+2026-12-27T02:10:00Z INFO  ci-runner start job=pay-204 branch=main commit=8f3c2a1
+2026-12-27T02:10:01Z INFO  checkout ok 214 files
+2026-12-27T02:10:12Z INFO  deploy-config apply env=staging key=PAY_MAX_RETRIES old=5 new=0
+2026-12-27T02:10:13Z INFO  deploy-config ok env=staging service=payments-api
+2026-12-27T02:10:40Z WARN  payments-api retry queue depth rising depth=1840
+2026-12-27T02:10:41Z ERROR payments-api upstream call timeout service=risk-engine endpoint=/score timeout_ms=3000
+2026-12-27T02:10:42Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5001
+2026-12-27T02:10:43Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5002
+2026-12-27T02:10:44Z ERROR payments-api circuit breaker open service=risk-engine failures=30 window_s=60
+2026-12-27T02:16:00Z ERROR ci-runner job=pay-204 result=failed failed_tests=12

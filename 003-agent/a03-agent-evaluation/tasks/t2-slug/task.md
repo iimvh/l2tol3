@@ -1,0 +1,1 @@
+Sửa lỗi trong workspace để toàn bộ test pass. Hàm slugify phải chuyển chữ thường, bỏ khoảng trắng thừa ở hai đầu và gộp nhiều khoảng trắng thành một dấu gạch ngang, chỉ giữ chữ và số. Không sửa file test.

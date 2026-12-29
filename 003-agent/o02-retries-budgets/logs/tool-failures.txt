@@ -1,0 +1,22 @@
+transient_then_ok | classify_429=transient classify_503=transient classify_400=permanent
+transient_then_ok | transient_error | key=order-5001 attempt=1 status_code=429 delay_s=0.15 delay_source=retry_after breaker_state=None
+transient_then_ok | sleep | seconds=0.15
+transient_then_ok | transient_error | key=order-5001 attempt=2 status_code=503 delay_s=0.116 delay_source=backoff_jitter breaker_state=None
+transient_then_ok | sleep | seconds=0.116
+transient_then_ok | attempt_ok | key=order-5001 attempt=3 same_idempotency_key=True value={'ok': True, 'side_effects': 1}
+transient_then_ok | result={'ok': True, 'status': 'ok', 'attempts': 3, 'idempotency_key': 'order-5001', 'value': {'ok': True, 'side_effects': 1}} side_effects=1
+permanent_400 | classify_400=permanent
+permanent_400 | permanent_error | key=order-bad attempt=1 status_code=400 retry=False
+permanent_400 | result={'ok': False, 'status': 'permanent_error', 'attempts': 1, 'idempotency_key': 'order-bad', 'error': 'permanent:400'} fn_calls=1
+always_503_circuit_breaker | 
+always_503_circuit_breaker | transient_error | key=worker-a attempt=1 status_code=503 delay_s=0.019 delay_source=backoff_jitter breaker_state=closed
+always_503_circuit_breaker | transient_error | key=worker-a attempt=2 status_code=503 delay_s=0.026 delay_source=backoff_jitter breaker_state=closed
+always_503_circuit_breaker | transient_error | key=worker-a attempt=3 status_code=503 delay_s=0.025 delay_source=backoff_jitter breaker_state=open
+always_503_circuit_breaker | first_result={'ok': False, 'status': 'retry_exhausted', 'attempts': 3, 'idempotency_key': 'worker-a', 'error': 'transient:503'} breaker_state=open fn_calls=3
+always_503_circuit_breaker | circuit_open | key=worker-b state=open
+always_503_circuit_breaker | second_result={'ok': False, 'status': 'circuit_open', 'attempts': 0, 'idempotency_key': 'worker-b', 'error': None} breaker_state=open fn_calls=3
+budget_exhausted | 
+budget_exhausted | step_ok | index=0 value={'step': 'phan-tich-log', 'score': 0.5, 'finding': 'ket-qua-1'}
+budget_exhausted | step_ok | index=1 value={'step': 'phan-tich-config', 'score': 0.6, 'finding': 'ket-qua-2'}
+budget_exhausted | budget_exhausted | completed=2 total=4 best_so_far={'step': 'phan-tich-config', 'score': 0.6, 'finding': 'ket-qua-2'} budget={'calls': 2, 'max_calls': 2, 'tokens': 0, 'max_tokens': 5000, 'fanout': 0, 'max_fanout': 3, 'elapsed_ms': 0, 'max_seconds': 60}
+budget_exhausted | result={'status': 'budget_exhausted', 'completed': 2, 'total': 4, 'best_so_far': {'step': 'phan-tich-config', 'score': 0.6, 'finding': 'ket-qua-2'}, 'results': [{'step': 'phan-tich-log', 'score': 0.5, 'finding': 'ket-qua-1'}, {'step': 'phan-tich-config', 'score': 0.6, 'finding': 'ket-qua-2'}], 'budget': {'calls': 2, 'max_calls': 2, 'tokens': 0, 'max_tokens': 5000, 'fanout': 0, 'max_fanout': 3, 'elapsed_ms': 0, 'max_seconds': 60}}

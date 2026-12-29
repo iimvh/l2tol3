@@ -1,0 +1,10 @@
+# Kiểm tra routing đơn giản trước khi dùng orchestrator
+
+- Câu hỏi: Vì sao CI lỗi? Xem logs/ci.log giúp mình.
+  Kết quả: routing -> log-worker
+- Câu hỏi: Kiểm tra config/retry.json xem max_retries đang là bao nhiêu.
+  Kết quả: routing -> config-worker
+- Câu hỏi: Đọc changes/deploy.md xem thay đổi deploy gần đây.
+  Kết quả: routing -> change-worker
+- Câu hỏi: Điều tra sự cố pay-204: xem logs/ci.log, config/retry.json và changes/deploy.md rồi tổng hợp nguyên nhân.
+  Kết quả: không đơn miền -> dùng orchestrator_workers

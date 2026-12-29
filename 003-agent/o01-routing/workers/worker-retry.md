@@ -1,0 +1,8 @@
+- Cấu hình áp dụng cho `payments-api`, môi trường `staging` (config/retry.json:2-3).
+- `max_retries=0`: không thực hiện retry theo cấu hình (config/retry.json:4).
+- `backoff_ms=250`: thời gian backoff được đặt là 250 ms (config/retry.json:5).
+- `upstream_timeout_ms=3000`: timeout upstream là 3.000 ms (config/retry.json:6).
+- Circuit breaker: ngưỡng 30 failures trong cửa sổ 60 giây (config/retry.json:7).
+- Ghi chú cho biết `PAY_MAX_RETRIES` đã đổi từ 5 xuống 0 trong deploy ngày 2026-12-27 (config/retry.json:8).
+- Bất thường: backoff và timeout vẫn được cấu hình dù `max_retries=0`; file không cho biết chúng còn được áp dụng hay không (config/retry.json:4-6).
+- File không cung cấp bằng chứng kết luận nguyên nhân của pay-204 (config/retry.json:1-9).

@@ -1,0 +1,2 @@
+{"worker": "worker-a", "ts": "2026-12-28T22:27:54-05:00", "model": "gpt-5.6-luna", "effort": "low", "prompt_sha256": "61d5ad62f6ea3180", "attempts": 1, "elapsed_ms": 8950, "output_chars": 330}
+{"worker": "worker-b", "ts": "2026-12-28T22:27:55-05:00", "model": "gpt-5.6-luna", "effort": "low", "prompt_sha256": "cd0ff176b9bd7e87", "attempts": 1, "elapsed_ms": 9934, "output_chars": 457}

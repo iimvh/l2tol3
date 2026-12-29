@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentTurn",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action", "tool", "args_json", "answer", "stop_reason"],
+  "properties": {
+    "action": {"type": "string", "enum": ["tool", "final"]},
+    "tool": {"type": "string"},
+    "args_json": {"type": "string"},
+    "answer": {"type": "string"},
+    "stop_reason": {
+      "type": "string",
+      "enum": ["end_turn", "refusal", "max_tokens", "pause_turn", "stop_sequence"]
+    }
+  }
+}

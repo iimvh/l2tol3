@@ -1,0 +1,9 @@
+{
+  "threshold": 0.8,
+  "max_rounds": 3,
+  "criteria": [
+    {"name": "grounding", "weight": 0.4, "description": "Mọi ý trong bản tổng hợp đều có trong output của worker và ghi rõ worker nào"},
+    {"name": "coverage", "weight": 0.3, "description": "Bao phủ nguyên nhân gốc, bằng chứng cụ thể và việc cần làm tiếp"},
+    {"name": "actionability", "weight": 0.3, "description": "Việc tiếp theo cụ thể, kiểm chứng được, không chung chung"}
+  ]
+}

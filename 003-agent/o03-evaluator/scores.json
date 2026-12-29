@@ -1,0 +1,58 @@
+{
+  "task": "Điều tra sự cố pay-204: xem logs/ci.log, config/retry.json và changes/deploy.md rồi tổng hợp nguyên nhân gốc và việc nên làm tiếp.",
+  "workers": [
+    {
+      "id": "ci",
+      "ok": true,
+      "attempts": 1,
+      "file": "worker-ci.md"
+    },
+    {
+      "id": "retry",
+      "ok": true,
+      "attempts": 1,
+      "file": "worker-retry.md"
+    },
+    {
+      "id": "deploy",
+      "ok": true,
+      "attempts": 1,
+      "file": "worker-deploy.md"
+    }
+  ],
+  "round1": {
+    "weighted_score": 0.84,
+    "threshold_met": true,
+    "scores": {
+      "grounding": 0.78,
+      "coverage": 0.94,
+      "actionability": 0.82
+    },
+    "unsupported_claims": [
+      "“khiến retry bị bỏ qua” diễn đạt quan hệ nhân quả trực tiếp, trong khi worker ci chỉ nói có liên quan theo trình tự thời gian và chưa chứng minh nhân quả.",
+      "“sau đó chạy lại kiểm thử” không được nêu trong output của worker.",
+      "“Không có mâu thuẫn giữa các worker” là nhận định tổng hợp, không phải bằng chứng do worker cung cấp."
+    ],
+    "feedback": "Bản tổng hợp bao phủ tốt nguyên nhân khả dĩ, bằng chứng và các bước điều tra tiếp theo. Cần hạ mức khẳng định nhân quả của việc giảm retry, đồng thời gắn các đề xuất như chạy lại kiểm thử với trạng thái đề xuất thay vì trình bày như nội dung đã được worker chứng minh."
+  },
+  "round2": {
+    "weighted_score": 0.885,
+    "threshold_met": true,
+    "scores": {
+      "grounding": 0.9,
+      "coverage": 0.95,
+      "actionability": 0.8
+    },
+    "unsupported_claims": [
+      "“kiểm thử lại với các giá trị retry phù hợp để xác minh liệu việc giảm retry có tác động nhân quả hay không” là đề xuất hợp lý nhưng không được nêu trực tiếp trong output của worker.",
+      "“xác minh backoff_ms và upstream_timeout_ms còn được áp dụng khi max_retries=0” là đề xuất hợp lý nhưng worker chỉ nêu rằng file không cho biết chúng còn được áp dụng hay không.",
+      "“Không có mâu thuẫn trực tiếp giữa các worker” là nhận định tổng hợp, không xuất hiện trực tiếp trong output của worker."
+    ],
+    "feedback": "Bản tổng hợp nhìn chung bám sát bằng chứng, phân biệt quan sát với suy luận và nêu được các khoảng trống. Cần làm rõ hơn các bước tiếp theo bằng tiêu chí kiểm chứng cụ thể; đồng thời gắn hoặc đánh dấu rõ các đề xuất do người tổng hợp suy ra, vì chúng không được worker nêu trực tiếp."
+  },
+  "revise_meta": {
+    "attempts": 1,
+    "elapsed_ms": 29827
+  },
+  "chosen": "round2"
+}

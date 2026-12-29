@@ -1,0 +1,7 @@
+run_shell   mode=execute args={"command": "rm -rf build"} -> decision=deny reason=shell_deny_pattern:rm -rf
+run_shell   mode=execute args={"command": "python -m pytest -q"} -> decision=ask reason=needs_human_approval
+write_file  mode=execute args={"path": "test_calc.py", "content": "def test_x(): pass"} -> decision=deny reason=protected_path
+write_file  mode=plan    args={"path": "calc.py", "content": "x = 1"} -> decision=deny reason=plan_mode_read_only
+write_file  mode=execute args={"path": "calc.py", "content": "x = 1"} -> decision=ask reason=needs_human_approval
+write_file  mode=execute args={"path": "../outside.txt", "content": "x"} -> decision=deny reason=path_outside_workspace
+delete_file mode=execute args={"path": "build/old.tmp"} -> decision=deny reason=tool_not_in_mode

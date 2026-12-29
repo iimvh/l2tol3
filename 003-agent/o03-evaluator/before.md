@@ -1,0 +1,12 @@
+- **Nguyên nhân gốc khả dĩ:** staging đặt `PAY_MAX_RETRIES` từ 5 xuống 0 trước khi chạy `pay-204`, khiến retry bị bỏ qua khi `risk-engine /score` timeout sau 3000 ms. [ci] [deploy]
+- **Bằng chứng:** `logs/ci.log:3-4,6-8`; `changes/deploy.md:3-6`.
+- Circuit breaker của `risk-engine` mở sau 30 lỗi trong 60 giây, nhưng log không chứng minh việc giảm retry là nguyên nhân trực tiếp của timeout hay circuit breaker. [ci]
+- Cấu hình xác nhận `max_retries=0`, `upstream_timeout_ms=3000` và circuit breaker 30 failures/60 giây tại `config/retry.json:4-7`. [retry]
+- `backoff_ms=250` vẫn được cấu hình dù `max_retries=0`; chưa biết backoff và timeout còn được áp dụng thế nào trong trạng thái này. [retry]
+- Không có thay đổi code xử lý timeout tại `services/payments`. [deploy]
+- Hệ quả quan sát được: retry queue tăng lên 1840, hai đơn hàng bị bỏ qua, job thất bại với 12 test lỗi. [ci]
+- **Việc nên làm tiếp:** xác minh nguyên nhân trực tiếp của timeout và tình trạng thực tế của `risk-engine`, vì hiện chưa có bằng chứng. [ci]
+- Kiểm tra chi tiết 12 test lỗi và tác động thực tế của `backoff_ms`/`upstream_timeout_ms` khi `max_retries=0`. [ci] [retry]
+- Rà soát hoặc khôi phục cấu hình retry phù hợp ở staging, sau đó chạy lại kiểm thử; output hiện không cung cấp giá trị cấu hình cần khôi phục. [ci] [retry]
+- Kiểm tra phương án rollback/known issue vì `changes/deploy.md` không ghi nhận chúng. [deploy]
+- Không có mâu thuẫn giữa các worker; điểm chưa kết luận là quan hệ nhân quả trực tiếp. [ci] [retry] [deploy]

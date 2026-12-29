@@ -1,0 +1,22 @@
+{"scenario": "transient_then_ok", "classify_429": "transient", "classify_503": "transient", "classify_400": "permanent"}
+{"event": "transient_error", "key": "order-5001", "attempt": 1, "status_code": 429, "delay_s": 0.15, "delay_source": "retry_after", "breaker_state": null, "scenario": "transient_then_ok"}
+{"event": "sleep", "seconds": 0.15, "scenario": "transient_then_ok"}
+{"event": "transient_error", "key": "order-5001", "attempt": 2, "status_code": 503, "delay_s": 0.116, "delay_source": "backoff_jitter", "breaker_state": null, "scenario": "transient_then_ok"}
+{"event": "sleep", "seconds": 0.116, "scenario": "transient_then_ok"}
+{"event": "attempt_ok", "key": "order-5001", "attempt": 3, "same_idempotency_key": true, "value": {"ok": true, "side_effects": 1}, "scenario": "transient_then_ok"}
+{"scenario": "transient_then_ok", "result": {"ok": true, "status": "ok", "attempts": 3, "idempotency_key": "order-5001", "value": {"ok": true, "side_effects": 1}}, "side_effects": 1}
+{"scenario": "permanent_400", "classify_400": "permanent"}
+{"event": "permanent_error", "key": "order-bad", "attempt": 1, "status_code": 400, "retry": false, "scenario": "permanent_400"}
+{"scenario": "permanent_400", "result": {"ok": false, "status": "permanent_error", "attempts": 1, "idempotency_key": "order-bad", "error": "permanent:400"}, "fn_calls": 1}
+{"scenario": "always_503_circuit_breaker"}
+{"event": "transient_error", "key": "worker-a", "attempt": 1, "status_code": 503, "delay_s": 0.019, "delay_source": "backoff_jitter", "breaker_state": "closed", "scenario": "always_503_circuit_breaker"}
+{"event": "transient_error", "key": "worker-a", "attempt": 2, "status_code": 503, "delay_s": 0.026, "delay_source": "backoff_jitter", "breaker_state": "closed", "scenario": "always_503_circuit_breaker"}
+{"event": "transient_error", "key": "worker-a", "attempt": 3, "status_code": 503, "delay_s": 0.025, "delay_source": "backoff_jitter", "breaker_state": "open", "scenario": "always_503_circuit_breaker"}
+{"scenario": "always_503_circuit_breaker", "first_result": {"ok": false, "status": "retry_exhausted", "attempts": 3, "idempotency_key": "worker-a", "error": "transient:503"}, "breaker_state": "open", "fn_calls": 3}
+{"event": "circuit_open", "key": "worker-b", "state": "open", "scenario": "always_503_circuit_breaker"}
+{"scenario": "always_503_circuit_breaker", "second_result": {"ok": false, "status": "circuit_open", "attempts": 0, "idempotency_key": "worker-b", "error": null}, "breaker_state": "open", "fn_calls": 3}
+{"scenario": "budget_exhausted"}
+{"event": "step_ok", "index": 0, "value": {"step": "phan-tich-log", "score": 0.5, "finding": "ket-qua-1"}, "scenario": "budget_exhausted"}
+{"event": "step_ok", "index": 1, "value": {"step": "phan-tich-config", "score": 0.6, "finding": "ket-qua-2"}, "scenario": "budget_exhausted"}
+{"event": "budget_exhausted", "completed": 2, "total": 4, "best_so_far": {"step": "phan-tich-config", "score": 0.6, "finding": "ket-qua-2"}, "budget": {"calls": 2, "max_calls": 2, "tokens": 0, "max_tokens": 5000, "fanout": 0, "max_fanout": 3, "elapsed_ms": 0, "max_seconds": 60}, "scenario": "budget_exhausted"}
+{"scenario": "budget_exhausted", "result": {"status": "budget_exhausted", "completed": 2, "total": 4, "best_so_far": {"step": "phan-tich-config", "score": 0.6, "finding": "ket-qua-2"}, "results": [{"step": "phan-tich-log", "score": 0.5, "finding": "ket-qua-1"}, {"step": "phan-tich-config", "score": 0.6, "finding": "ket-qua-2"}], "budget": {"calls": 2, "max_calls": 2, "tokens": 0, "max_tokens": 5000, "fanout": 0, "max_fanout": 3, "elapsed_ms": 0, "max_seconds": 60}}}

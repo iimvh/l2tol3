@@ -1,0 +1,9 @@
+{
+  "service": "payments-api",
+  "env": "staging",
+  "max_retries": 0,
+  "backoff_ms": 250,
+  "upstream_timeout_ms": 3000,
+  "circuit_breaker": {"failures": 30, "window_s": 60},
+  "note": "PAY_MAX_RETRIES đổi từ 5 xuống 0 trong lần deploy 2026-12-27"
+}

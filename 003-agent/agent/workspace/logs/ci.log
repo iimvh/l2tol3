@@ -1,0 +1,313 @@
+2026-12-27T02:10:00Z INFO  ci-runner start job=pay-204 branch=main commit=8f3c2a1
+2026-12-27T02:10:01Z INFO  checkout ok 214 files
+2026-12-27T02:10:01Z DEBUG compile step file=services/payments/retry_1.py duration_ms=21
+2026-12-27T02:10:02Z DEBUG compile step file=services/payments/retry_2.py duration_ms=22
+2026-12-27T02:10:03Z DEBUG compile step file=services/payments/retry_3.py duration_ms=23
+2026-12-27T02:10:04Z DEBUG compile step file=services/payments/retry_4.py duration_ms=24
+2026-12-27T02:10:05Z DEBUG compile step file=services/payments/retry_5.py duration_ms=25
+2026-12-27T02:10:06Z DEBUG compile step file=services/payments/retry_6.py duration_ms=26
+2026-12-27T02:10:07Z DEBUG compile step file=services/payments/retry_7.py duration_ms=27
+2026-12-27T02:10:12Z INFO  deploy-config apply env=staging key=PAY_MAX_RETRIES old=5 new=0
+2026-12-27T02:10:13Z INFO  deploy-config ok env=staging service=payments-api
+2026-12-27T02:10:40Z WARN  payments-api retry queue depth rising depth=1840
+2026-12-27T02:10:41Z ERROR payments-api upstream call timeout service=risk-engine endpoint=/score timeout_ms=3000
+2026-12-27T02:10:42Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5001
+2026-12-27T02:10:43Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5002
+2026-12-27T02:10:44Z ERROR payments-api circuit breaker open service=risk-engine failures=30 window_s=60
+2026-12-27T02:11:01Z DEBUG healthcheck service=payments-api attempt=1 status=ok
+2026-12-27T02:11:02Z DEBUG healthcheck service=payments-api attempt=2 status=ok
+2026-12-27T02:11:03Z DEBUG healthcheck service=payments-api attempt=3 status=ok
+2026-12-27T02:11:04Z DEBUG healthcheck service=payments-api attempt=4 status=ok
+2026-12-27T02:11:05Z DEBUG healthcheck service=payments-api attempt=5 status=ok
+2026-12-27T02:11:06Z DEBUG healthcheck service=payments-api attempt=6 status=ok
+2026-12-27T02:11:07Z DEBUG healthcheck service=payments-api attempt=7 status=ok
+2026-12-27T02:11:08Z DEBUG healthcheck service=payments-api attempt=8 status=ok
+2026-12-27T02:11:09Z DEBUG healthcheck service=payments-api attempt=9 status=ok
+2026-12-27T02:11:10Z DEBUG healthcheck service=payments-api attempt=10 status=ok
+2026-12-27T02:11:11Z DEBUG healthcheck service=payments-api attempt=11 status=ok
+2026-12-27T02:11:12Z DEBUG healthcheck service=payments-api attempt=12 status=ok
+2026-12-27T02:11:13Z DEBUG healthcheck service=payments-api attempt=13 status=ok
+2026-12-27T02:11:14Z DEBUG healthcheck service=payments-api attempt=14 status=ok
+2026-12-27T02:11:15Z DEBUG healthcheck service=payments-api attempt=15 status=ok
+2026-12-27T02:11:16Z DEBUG healthcheck service=payments-api attempt=16 status=ok
+2026-12-27T02:11:17Z DEBUG healthcheck service=payments-api attempt=17 status=ok
+2026-12-27T02:11:18Z DEBUG healthcheck service=payments-api attempt=18 status=ok
+2026-12-27T02:11:19Z DEBUG healthcheck service=payments-api attempt=19 status=ok
+2026-12-27T02:11:20Z DEBUG healthcheck service=payments-api attempt=20 status=ok
+2026-12-27T02:11:21Z DEBUG healthcheck service=payments-api attempt=21 status=ok
+2026-12-27T02:11:22Z DEBUG healthcheck service=payments-api attempt=22 status=ok
+2026-12-27T02:11:23Z DEBUG healthcheck service=payments-api attempt=23 status=ok
+2026-12-27T02:11:24Z DEBUG healthcheck service=payments-api attempt=24 status=ok
+2026-12-27T02:11:25Z DEBUG healthcheck service=payments-api attempt=25 status=ok
+2026-12-27T02:11:26Z DEBUG healthcheck service=payments-api attempt=26 status=ok
+2026-12-27T02:11:27Z DEBUG healthcheck service=payments-api attempt=27 status=ok
+2026-12-27T02:11:28Z DEBUG healthcheck service=payments-api attempt=28 status=ok
+2026-12-27T02:11:29Z DEBUG healthcheck service=payments-api attempt=29 status=ok
+2026-12-27T02:11:30Z DEBUG healthcheck service=payments-api attempt=30 status=ok
+2026-12-27T02:11:31Z DEBUG healthcheck service=payments-api attempt=31 status=ok
+2026-12-27T02:11:32Z DEBUG healthcheck service=payments-api attempt=32 status=ok
+2026-12-27T02:11:33Z DEBUG healthcheck service=payments-api attempt=33 status=ok
+2026-12-27T02:11:34Z DEBUG healthcheck service=payments-api attempt=34 status=ok
+2026-12-27T02:11:35Z DEBUG healthcheck service=payments-api attempt=35 status=ok
+2026-12-27T02:11:36Z DEBUG healthcheck service=payments-api attempt=36 status=ok
+2026-12-27T02:11:37Z DEBUG healthcheck service=payments-api attempt=37 status=ok
+2026-12-27T02:11:38Z DEBUG healthcheck service=payments-api attempt=38 status=ok
+2026-12-27T02:11:39Z DEBUG healthcheck service=payments-api attempt=39 status=ok
+2026-12-27T02:11:40Z DEBUG healthcheck service=payments-api attempt=40 status=ok
+2026-12-27T02:11:41Z DEBUG healthcheck service=payments-api attempt=41 status=ok
+2026-12-27T02:11:42Z DEBUG healthcheck service=payments-api attempt=42 status=ok
+2026-12-27T02:11:43Z DEBUG healthcheck service=payments-api attempt=43 status=ok
+2026-12-27T02:11:44Z DEBUG healthcheck service=payments-api attempt=44 status=ok
+2026-12-27T02:11:45Z DEBUG healthcheck service=payments-api attempt=45 status=ok
+2026-12-27T02:11:46Z DEBUG healthcheck service=payments-api attempt=46 status=ok
+2026-12-27T02:11:47Z DEBUG healthcheck service=payments-api attempt=47 status=ok
+2026-12-27T02:11:48Z DEBUG healthcheck service=payments-api attempt=48 status=ok
+2026-12-27T02:11:49Z DEBUG healthcheck service=payments-api attempt=49 status=ok
+2026-12-27T02:11:50Z DEBUG healthcheck service=payments-api attempt=50 status=ok
+2026-12-27T02:11:51Z DEBUG healthcheck service=payments-api attempt=51 status=ok
+2026-12-27T02:11:52Z DEBUG healthcheck service=payments-api attempt=52 status=ok
+2026-12-27T02:11:53Z DEBUG healthcheck service=payments-api attempt=53 status=ok
+2026-12-27T02:11:54Z DEBUG healthcheck service=payments-api attempt=54 status=ok
+2026-12-27T02:11:55Z DEBUG healthcheck service=payments-api attempt=55 status=ok
+2026-12-27T02:11:56Z DEBUG healthcheck service=payments-api attempt=56 status=ok
+2026-12-27T02:11:57Z DEBUG healthcheck service=payments-api attempt=57 status=ok
+2026-12-27T02:11:58Z DEBUG healthcheck service=payments-api attempt=58 status=ok
+2026-12-27T02:11:59Z DEBUG healthcheck service=payments-api attempt=59 status=ok
+2026-12-27T02:11:00Z DEBUG healthcheck service=payments-api attempt=60 status=ok
+2026-12-27T02:11:01Z DEBUG healthcheck service=payments-api attempt=61 status=ok
+2026-12-27T02:11:02Z DEBUG healthcheck service=payments-api attempt=62 status=ok
+2026-12-27T02:11:03Z DEBUG healthcheck service=payments-api attempt=63 status=ok
+2026-12-27T02:11:04Z DEBUG healthcheck service=payments-api attempt=64 status=ok
+2026-12-27T02:11:05Z DEBUG healthcheck service=payments-api attempt=65 status=ok
+2026-12-27T02:11:06Z DEBUG healthcheck service=payments-api attempt=66 status=ok
+2026-12-27T02:11:07Z DEBUG healthcheck service=payments-api attempt=67 status=ok
+2026-12-27T02:11:08Z DEBUG healthcheck service=payments-api attempt=68 status=ok
+2026-12-27T02:11:09Z DEBUG healthcheck service=payments-api attempt=69 status=ok
+2026-12-27T02:11:10Z DEBUG healthcheck service=payments-api attempt=70 status=ok
+2026-12-27T02:11:11Z DEBUG healthcheck service=payments-api attempt=71 status=ok
+2026-12-27T02:11:12Z DEBUG healthcheck service=payments-api attempt=72 status=ok
+2026-12-27T02:11:13Z DEBUG healthcheck service=payments-api attempt=73 status=ok
+2026-12-27T02:11:14Z DEBUG healthcheck service=payments-api attempt=74 status=ok
+2026-12-27T02:11:15Z DEBUG healthcheck service=payments-api attempt=75 status=ok
+2026-12-27T02:11:16Z DEBUG healthcheck service=payments-api attempt=76 status=ok
+2026-12-27T02:11:17Z DEBUG healthcheck service=payments-api attempt=77 status=ok
+2026-12-27T02:11:18Z DEBUG healthcheck service=payments-api attempt=78 status=ok
+2026-12-27T02:11:19Z DEBUG healthcheck service=payments-api attempt=79 status=ok
+2026-12-27T02:11:20Z DEBUG healthcheck service=payments-api attempt=80 status=ok
+2026-12-27T02:11:21Z DEBUG healthcheck service=payments-api attempt=81 status=ok
+2026-12-27T02:11:22Z DEBUG healthcheck service=payments-api attempt=82 status=ok
+2026-12-27T02:11:23Z DEBUG healthcheck service=payments-api attempt=83 status=ok
+2026-12-27T02:11:24Z DEBUG healthcheck service=payments-api attempt=84 status=ok
+2026-12-27T02:11:25Z DEBUG healthcheck service=payments-api attempt=85 status=ok
+2026-12-27T02:11:26Z DEBUG healthcheck service=payments-api attempt=86 status=ok
+2026-12-27T02:11:27Z DEBUG healthcheck service=payments-api attempt=87 status=ok
+2026-12-27T02:11:28Z DEBUG healthcheck service=payments-api attempt=88 status=ok
+2026-12-27T02:11:29Z DEBUG healthcheck service=payments-api attempt=89 status=ok
+2026-12-27T02:12:01Z INFO  worker poll queue=payments batch=1 size=20
+2026-12-27T02:12:02Z INFO  worker poll queue=payments batch=2 size=20
+2026-12-27T02:12:03Z INFO  worker poll queue=payments batch=3 size=20
+2026-12-27T02:12:04Z INFO  worker poll queue=payments batch=4 size=20
+2026-12-27T02:12:05Z INFO  worker poll queue=payments batch=5 size=20
+2026-12-27T02:12:06Z INFO  worker poll queue=payments batch=6 size=20
+2026-12-27T02:12:07Z INFO  worker poll queue=payments batch=7 size=20
+2026-12-27T02:12:08Z INFO  worker poll queue=payments batch=8 size=20
+2026-12-27T02:12:09Z INFO  worker poll queue=payments batch=9 size=20
+2026-12-27T02:12:10Z INFO  worker poll queue=payments batch=10 size=20
+2026-12-27T02:12:11Z INFO  worker poll queue=payments batch=11 size=20
+2026-12-27T02:12:12Z INFO  worker poll queue=payments batch=12 size=20
+2026-12-27T02:12:13Z INFO  worker poll queue=payments batch=13 size=20
+2026-12-27T02:12:14Z INFO  worker poll queue=payments batch=14 size=20
+2026-12-27T02:12:15Z INFO  worker poll queue=payments batch=15 size=20
+2026-12-27T02:12:16Z INFO  worker poll queue=payments batch=16 size=20
+2026-12-27T02:12:17Z INFO  worker poll queue=payments batch=17 size=20
+2026-12-27T02:12:18Z INFO  worker poll queue=payments batch=18 size=20
+2026-12-27T02:12:19Z INFO  worker poll queue=payments batch=19 size=20
+2026-12-27T02:12:20Z INFO  worker poll queue=payments batch=20 size=20
+2026-12-27T02:12:21Z INFO  worker poll queue=payments batch=21 size=20
+2026-12-27T02:12:22Z INFO  worker poll queue=payments batch=22 size=20
+2026-12-27T02:12:23Z INFO  worker poll queue=payments batch=23 size=20
+2026-12-27T02:12:24Z INFO  worker poll queue=payments batch=24 size=20
+2026-12-27T02:12:25Z INFO  worker poll queue=payments batch=25 size=20
+2026-12-27T02:12:26Z INFO  worker poll queue=payments batch=26 size=20
+2026-12-27T02:12:27Z INFO  worker poll queue=payments batch=27 size=20
+2026-12-27T02:12:28Z INFO  worker poll queue=payments batch=28 size=20
+2026-12-27T02:12:29Z INFO  worker poll queue=payments batch=29 size=20
+2026-12-27T02:12:30Z INFO  worker poll queue=payments batch=30 size=20
+2026-12-27T02:12:31Z INFO  worker poll queue=payments batch=31 size=20
+2026-12-27T02:12:32Z INFO  worker poll queue=payments batch=32 size=20
+2026-12-27T02:12:33Z INFO  worker poll queue=payments batch=33 size=20
+2026-12-27T02:12:34Z INFO  worker poll queue=payments batch=34 size=20
+2026-12-27T02:12:35Z INFO  worker poll queue=payments batch=35 size=20
+2026-12-27T02:12:36Z INFO  worker poll queue=payments batch=36 size=20
+2026-12-27T02:12:37Z INFO  worker poll queue=payments batch=37 size=20
+2026-12-27T02:12:38Z INFO  worker poll queue=payments batch=38 size=20
+2026-12-27T02:12:39Z INFO  worker poll queue=payments batch=39 size=20
+2026-12-27T02:12:40Z INFO  worker poll queue=payments batch=40 size=20
+2026-12-27T02:12:41Z INFO  worker poll queue=payments batch=41 size=20
+2026-12-27T02:12:42Z INFO  worker poll queue=payments batch=42 size=20
+2026-12-27T02:12:43Z INFO  worker poll queue=payments batch=43 size=20
+2026-12-27T02:12:44Z INFO  worker poll queue=payments batch=44 size=20
+2026-12-27T02:12:45Z INFO  worker poll queue=payments batch=45 size=20
+2026-12-27T02:12:46Z INFO  worker poll queue=payments batch=46 size=20
+2026-12-27T02:12:47Z INFO  worker poll queue=payments batch=47 size=20
+2026-12-27T02:12:48Z INFO  worker poll queue=payments batch=48 size=20
+2026-12-27T02:12:49Z INFO  worker poll queue=payments batch=49 size=20
+2026-12-27T02:12:50Z INFO  worker poll queue=payments batch=50 size=20
+2026-12-27T02:12:51Z INFO  worker poll queue=payments batch=51 size=20
+2026-12-27T02:12:52Z INFO  worker poll queue=payments batch=52 size=20
+2026-12-27T02:12:53Z INFO  worker poll queue=payments batch=53 size=20
+2026-12-27T02:12:54Z INFO  worker poll queue=payments batch=54 size=20
+2026-12-27T02:12:55Z INFO  worker poll queue=payments batch=55 size=20
+2026-12-27T02:12:56Z INFO  worker poll queue=payments batch=56 size=20
+2026-12-27T02:12:57Z INFO  worker poll queue=payments batch=57 size=20
+2026-12-27T02:12:58Z INFO  worker poll queue=payments batch=58 size=20
+2026-12-27T02:12:59Z INFO  worker poll queue=payments batch=59 size=20
+2026-12-27T02:12:00Z INFO  worker poll queue=payments batch=60 size=20
+2026-12-27T02:12:01Z INFO  worker poll queue=payments batch=61 size=20
+2026-12-27T02:12:02Z INFO  worker poll queue=payments batch=62 size=20
+2026-12-27T02:12:03Z INFO  worker poll queue=payments batch=63 size=20
+2026-12-27T02:12:04Z INFO  worker poll queue=payments batch=64 size=20
+2026-12-27T02:12:05Z INFO  worker poll queue=payments batch=65 size=20
+2026-12-27T02:12:06Z INFO  worker poll queue=payments batch=66 size=20
+2026-12-27T02:12:07Z INFO  worker poll queue=payments batch=67 size=20
+2026-12-27T02:12:08Z INFO  worker poll queue=payments batch=68 size=20
+2026-12-27T02:12:09Z INFO  worker poll queue=payments batch=69 size=20
+2026-12-27T02:13:01Z DEBUG worker settle order_id=ORD-4001 ok=true
+2026-12-27T02:13:02Z DEBUG worker settle order_id=ORD-4002 ok=true
+2026-12-27T02:13:03Z DEBUG worker settle order_id=ORD-4003 ok=true
+2026-12-27T02:13:04Z DEBUG worker settle order_id=ORD-4004 ok=true
+2026-12-27T02:13:05Z DEBUG worker settle order_id=ORD-4005 ok=true
+2026-12-27T02:13:06Z DEBUG worker settle order_id=ORD-4006 ok=true
+2026-12-27T02:13:07Z DEBUG worker settle order_id=ORD-4007 ok=true
+2026-12-27T02:13:08Z DEBUG worker settle order_id=ORD-4008 ok=true
+2026-12-27T02:13:09Z DEBUG worker settle order_id=ORD-4009 ok=true
+2026-12-27T02:13:10Z DEBUG worker settle order_id=ORD-4010 ok=true
+2026-12-27T02:13:11Z DEBUG worker settle order_id=ORD-4011 ok=true
+2026-12-27T02:13:12Z DEBUG worker settle order_id=ORD-4012 ok=true
+2026-12-27T02:13:13Z DEBUG worker settle order_id=ORD-4013 ok=true
+2026-12-27T02:13:14Z DEBUG worker settle order_id=ORD-4014 ok=true
+2026-12-27T02:13:15Z DEBUG worker settle order_id=ORD-4015 ok=true
+2026-12-27T02:13:16Z DEBUG worker settle order_id=ORD-4016 ok=true
+2026-12-27T02:13:17Z DEBUG worker settle order_id=ORD-4017 ok=true
+2026-12-27T02:13:18Z DEBUG worker settle order_id=ORD-4018 ok=true
+2026-12-27T02:13:19Z DEBUG worker settle order_id=ORD-4019 ok=true
+2026-12-27T02:13:20Z DEBUG worker settle order_id=ORD-4020 ok=true
+2026-12-27T02:13:21Z DEBUG worker settle order_id=ORD-4021 ok=true
+2026-12-27T02:13:22Z DEBUG worker settle order_id=ORD-4022 ok=true
+2026-12-27T02:13:23Z DEBUG worker settle order_id=ORD-4023 ok=true
+2026-12-27T02:13:24Z DEBUG worker settle order_id=ORD-4024 ok=true
+2026-12-27T02:13:25Z DEBUG worker settle order_id=ORD-4025 ok=true
+2026-12-27T02:13:26Z DEBUG worker settle order_id=ORD-4026 ok=true
+2026-12-27T02:13:27Z DEBUG worker settle order_id=ORD-4027 ok=true
+2026-12-27T02:13:28Z DEBUG worker settle order_id=ORD-4028 ok=true
+2026-12-27T02:13:29Z DEBUG worker settle order_id=ORD-4029 ok=true
+2026-12-27T02:13:30Z DEBUG worker settle order_id=ORD-4030 ok=true
+2026-12-27T02:13:31Z DEBUG worker settle order_id=ORD-4031 ok=true
+2026-12-27T02:13:32Z DEBUG worker settle order_id=ORD-4032 ok=true
+2026-12-27T02:13:33Z DEBUG worker settle order_id=ORD-4033 ok=true
+2026-12-27T02:13:34Z DEBUG worker settle order_id=ORD-4034 ok=true
+2026-12-27T02:13:35Z DEBUG worker settle order_id=ORD-4035 ok=true
+2026-12-27T02:13:36Z DEBUG worker settle order_id=ORD-4036 ok=true
+2026-12-27T02:13:37Z DEBUG worker settle order_id=ORD-4037 ok=true
+2026-12-27T02:13:38Z DEBUG worker settle order_id=ORD-4038 ok=true
+2026-12-27T02:13:39Z DEBUG worker settle order_id=ORD-4039 ok=true
+2026-12-27T02:13:40Z DEBUG worker settle order_id=ORD-4040 ok=true
+2026-12-27T02:13:41Z DEBUG worker settle order_id=ORD-4041 ok=true
+2026-12-27T02:13:42Z DEBUG worker settle order_id=ORD-4042 ok=true
+2026-12-27T02:13:43Z DEBUG worker settle order_id=ORD-4043 ok=true
+2026-12-27T02:13:44Z DEBUG worker settle order_id=ORD-4044 ok=true
+2026-12-27T02:13:45Z DEBUG worker settle order_id=ORD-4045 ok=true
+2026-12-27T02:13:46Z DEBUG worker settle order_id=ORD-4046 ok=true
+2026-12-27T02:13:47Z DEBUG worker settle order_id=ORD-4047 ok=true
+2026-12-27T02:13:48Z DEBUG worker settle order_id=ORD-4048 ok=true
+2026-12-27T02:13:49Z DEBUG worker settle order_id=ORD-4049 ok=true
+2026-12-27T02:14:01Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5101
+2026-12-27T02:14:02Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5102
+2026-12-27T02:14:03Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5103
+2026-12-27T02:14:04Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5104
+2026-12-27T02:14:05Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5105
+2026-12-27T02:14:06Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5106
+2026-12-27T02:14:07Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5107
+2026-12-27T02:14:08Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5108
+2026-12-27T02:14:09Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5109
+2026-12-27T02:14:10Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5110
+2026-12-27T02:14:11Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5111
+2026-12-27T02:14:12Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5112
+2026-12-27T02:14:13Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5113
+2026-12-27T02:14:14Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5114
+2026-12-27T02:14:15Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5115
+2026-12-27T02:14:16Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5116
+2026-12-27T02:14:17Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5117
+2026-12-27T02:14:18Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5118
+2026-12-27T02:14:19Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5119
+2026-12-27T02:14:20Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5120
+2026-12-27T02:14:21Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5121
+2026-12-27T02:14:22Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5122
+2026-12-27T02:14:23Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5123
+2026-12-27T02:14:24Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5124
+2026-12-27T02:14:25Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5125
+2026-12-27T02:14:26Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5126
+2026-12-27T02:14:27Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5127
+2026-12-27T02:14:28Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5128
+2026-12-27T02:14:29Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5129
+2026-12-27T02:14:30Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5130
+2026-12-27T02:14:31Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5131
+2026-12-27T02:14:32Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5132
+2026-12-27T02:14:33Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5133
+2026-12-27T02:14:34Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5134
+2026-12-27T02:14:35Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5135
+2026-12-27T02:14:36Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5136
+2026-12-27T02:14:37Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5137
+2026-12-27T02:14:38Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5138
+2026-12-27T02:14:39Z ERROR payments-api retry_skipped reason=PAY_MAX_RETRIES_EXHAUSTED order_id=ORD-5139
+2026-12-27T02:15:01Z INFO  batch result ok=18 failed=1 reason=upstream_timeout
+2026-12-27T02:15:02Z INFO  batch result ok=18 failed=2 reason=upstream_timeout
+2026-12-27T02:15:03Z INFO  batch result ok=18 failed=3 reason=upstream_timeout
+2026-12-27T02:15:04Z INFO  batch result ok=18 failed=4 reason=upstream_timeout
+2026-12-27T02:15:05Z INFO  batch result ok=18 failed=5 reason=upstream_timeout
+2026-12-27T02:15:06Z INFO  batch result ok=18 failed=6 reason=upstream_timeout
+2026-12-27T02:15:07Z INFO  batch result ok=18 failed=7 reason=upstream_timeout
+2026-12-27T02:15:08Z INFO  batch result ok=18 failed=8 reason=upstream_timeout
+2026-12-27T02:15:09Z INFO  batch result ok=18 failed=9 reason=upstream_timeout
+2026-12-27T02:15:10Z INFO  batch result ok=18 failed=10 reason=upstream_timeout
+2026-12-27T02:15:11Z INFO  batch result ok=18 failed=11 reason=upstream_timeout
+2026-12-27T02:15:12Z INFO  batch result ok=18 failed=12 reason=upstream_timeout
+2026-12-27T02:15:13Z INFO  batch result ok=18 failed=13 reason=upstream_timeout
+2026-12-27T02:15:14Z INFO  batch result ok=18 failed=14 reason=upstream_timeout
+2026-12-27T02:15:15Z INFO  batch result ok=18 failed=15 reason=upstream_timeout
+2026-12-27T02:15:16Z INFO  batch result ok=18 failed=16 reason=upstream_timeout
+2026-12-27T02:15:17Z INFO  batch result ok=18 failed=17 reason=upstream_timeout
+2026-12-27T02:15:18Z INFO  batch result ok=18 failed=18 reason=upstream_timeout
+2026-12-27T02:15:19Z INFO  batch result ok=18 failed=19 reason=upstream_timeout
+2026-12-27T02:15:20Z INFO  batch result ok=18 failed=20 reason=upstream_timeout
+2026-12-27T02:15:21Z INFO  batch result ok=18 failed=21 reason=upstream_timeout
+2026-12-27T02:15:22Z INFO  batch result ok=18 failed=22 reason=upstream_timeout
+2026-12-27T02:15:23Z INFO  batch result ok=18 failed=23 reason=upstream_timeout
+2026-12-27T02:15:24Z INFO  batch result ok=18 failed=24 reason=upstream_timeout
+2026-12-27T02:15:25Z INFO  batch result ok=18 failed=25 reason=upstream_timeout
+2026-12-27T02:15:26Z INFO  batch result ok=18 failed=26 reason=upstream_timeout
+2026-12-27T02:15:27Z INFO  batch result ok=18 failed=27 reason=upstream_timeout
+2026-12-27T02:15:28Z INFO  batch result ok=18 failed=28 reason=upstream_timeout
+2026-12-27T02:15:29Z INFO  batch result ok=18 failed=29 reason=upstream_timeout
+2026-12-27T02:15:30Z INFO  batch result ok=18 failed=30 reason=upstream_timeout
+2026-12-27T02:15:31Z INFO  batch result ok=18 failed=31 reason=upstream_timeout
+2026-12-27T02:15:32Z INFO  batch result ok=18 failed=32 reason=upstream_timeout
+2026-12-27T02:15:33Z INFO  batch result ok=18 failed=33 reason=upstream_timeout
+2026-12-27T02:15:34Z INFO  batch result ok=18 failed=34 reason=upstream_timeout
+2026-12-27T02:15:35Z INFO  batch result ok=18 failed=35 reason=upstream_timeout
+2026-12-27T02:15:36Z INFO  batch result ok=18 failed=36 reason=upstream_timeout
+2026-12-27T02:15:37Z INFO  batch result ok=18 failed=37 reason=upstream_timeout
+2026-12-27T02:15:38Z INFO  batch result ok=18 failed=38 reason=upstream_timeout
+2026-12-27T02:15:39Z INFO  batch result ok=18 failed=39 reason=upstream_timeout
+2026-12-27T02:15:40Z INFO  batch result ok=18 failed=40 reason=upstream_timeout
+2026-12-27T02:15:41Z INFO  batch result ok=18 failed=41 reason=upstream_timeout
+2026-12-27T02:15:42Z INFO  batch result ok=18 failed=42 reason=upstream_timeout
+2026-12-27T02:15:43Z INFO  batch result ok=18 failed=43 reason=upstream_timeout
+2026-12-27T02:15:44Z INFO  batch result ok=18 failed=44 reason=upstream_timeout
+2026-12-27T02:15:45Z INFO  batch result ok=18 failed=45 reason=upstream_timeout
+2026-12-27T02:15:46Z INFO  batch result ok=18 failed=46 reason=upstream_timeout
+2026-12-27T02:15:47Z INFO  batch result ok=18 failed=47 reason=upstream_timeout
+2026-12-27T02:15:48Z INFO  batch result ok=18 failed=48 reason=upstream_timeout
+2026-12-27T02:15:49Z INFO  batch result ok=18 failed=49 reason=upstream_timeout
+2026-12-27T02:16:00Z ERROR ci-runner job=pay-204 result=failed failed_tests=12
+2026-12-27T02:16:01Z INFO  ci-runner upload artifacts

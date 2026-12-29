@@ -1,0 +1,8 @@
+- **Timeline:** pay-204 chạy lúc 02:10:00Z trên `main`, commit `8f3c2a1`; checkout thành công lúc 02:10:01Z. *(quan sát, logs/ci.log:1-2)*
+- **Thay đổi cấu hình:** `PAY_MAX_RETRIES` ở staging đổi từ `5` xuống `0`, apply thành công. *(quan sát, logs/ci.log:3-4)*
+- **Triệu chứng:** retry queue tăng lên `1840`. *(quan sát, logs/ci.log:5)*
+- **Lỗi:** gọi `risk-engine /score` bị timeout sau `3000ms`. *(quan sát, logs/ci.log:6)*
+- **Hành vi lỗi:** retry bị bỏ qua vì `PAY_MAX_RETRIES_EXHAUSTED` với `ORD-5001` và `ORD-5002`. *(quan sát, logs/ci.log:7-8)*
+- **Manh mối nguyên nhân:** circuit breaker của `risk-engine` mở sau `30` lỗi trong `60s`; việc giảm retry về `0` có liên quan theo trình tự thời gian, nhưng log không chứng minh quan hệ nhân quả. *(quan sát/suy luận, logs/ci.log:3,6-9)*
+- **Kết quả:** job `pay-204` thất bại với `12` test lỗi lúc 02:16:00Z. *(quan sát, logs/ci.log:10)*
+- **Thiếu bằng chứng:** log không nêu nguyên nhân trực tiếp của timeout, chi tiết 12 test lỗi, hoặc tình trạng thực tế của `risk-engine`.

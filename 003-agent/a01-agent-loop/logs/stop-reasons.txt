@@ -1,0 +1,9 @@
+end_turn       turns=1 status=done stop_reason=end_turn expected=done/end_turn OK events=stop
+refusal        turns=1 status=stopped stop_reason=refusal expected=stopped/refusal OK events=stop
+max_tokens     turns=1 status=stopped stop_reason=max_tokens expected=stopped/max_tokens OK events=stop
+pause_turn     turns=2 status=done stop_reason=end_turn expected=done/end_turn OK events=stop
+stop_sequence  turns=1 status=stopped stop_reason=stop_sequence expected=stopped/stop_sequence OK events=stop
+max_turns      turns=2 status=stopped stop_reason=max_turns expected=stopped/max_turns OK events=stop
+token_budget   turns=1 status=stopped stop_reason=token_budget expected=stopped/token_budget OK events=stop
+no_progress    turns=3 status=stopped stop_reason=no_progress expected=stopped/no_progress OK events=no_progress,stop
+deadline       turns=0 status=stopped stop_reason=deadline expected=stopped/deadline OK events=stop

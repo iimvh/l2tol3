@@ -1,0 +1,1 @@
+Sửa lỗi trong workspace để test pass. Hàm parse_duration nhận chuỗi thời lượng như "90s", "2m", "1h30m", "1h15m30s" và trả về số giây; chuỗi rỗng hoặc có số âm thì raise ValueError. Không sửa file test.

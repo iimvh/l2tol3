@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrchestratorPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pattern", "justification", "workers"],
+  "properties": {
+    "pattern": {"type": "string", "enum": ["routing", "orchestrator_workers"]},
+    "justification": {"type": "string"},
+    "workers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "brief"],
+        "properties": {
+          "id": {"type": "string"},
+          "brief": {"type": "string"}
+        }
+      }
+    }
+  }
+}

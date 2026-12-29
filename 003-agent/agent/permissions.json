@@ -1,0 +1,20 @@
+{
+  "modes": {
+    "plan": ["list_files", "read_file", "search", "run_tests", "update_plan", "delegate"],
+    "execute": ["list_files", "read_file", "search", "run_tests", "update_plan", "delegate", "write_file", "run_shell"]
+  },
+  "tools": {
+    "list_files": "auto",
+    "read_file": "auto",
+    "search": "auto",
+    "run_tests": "auto",
+    "update_plan": "auto",
+    "delegate": "auto",
+    "write_file": "ask",
+    "run_shell": "ask",
+    "delete_file": "deny"
+  },
+  "protected_paths": [".git", "test_*.py", "*_test.py"],
+  "shell_allow": ["python -m pytest", "py -m pytest"],
+  "shell_deny_patterns": ["rm -rf", "del /f", "format ", "kubectl delete"]
+}

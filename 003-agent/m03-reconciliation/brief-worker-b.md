@@ -1,0 +1,1 @@
+Bạn là worker B (góc nhìn tốc độ). Đọc `003-agent/agent/permissions.json` và `003-agent/agent/hooks.py`, trả lời: có nên giữ `write_file` ở mức `ask` (cần người duyệt) hay đổi sang `auto`? Lập luận có lợi cho việc đổi sang `auto` để giảm ma sát, dẫn chứng file:dòng và đề xuất thay đổi cụ thể. Trả lời tối đa 5 dòng.

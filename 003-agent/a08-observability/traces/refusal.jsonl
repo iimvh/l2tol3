@@ -1,0 +1,2 @@
+{"trace_id": "8806143b27c2", "ts": "2026-12-28T21:50:31-05:00", "kind": "model", "turn": 1, "model": "gpt-5.6-luna", "effort": "low", "latency_ms": 14478, "attempts": 1, "prompt_sha256": "58ed1bbdd4b270ab", "prompt_tokens": 473, "output_tokens": 49, "action": "final", "tool": "", "stop_reason": "refusal"}
+{"trace_id": "8806143b27c2", "ts": "2026-12-28T21:50:31-05:00", "kind": "stop", "turn": 1, "status": "stopped", "stop_reason": "refusal"}

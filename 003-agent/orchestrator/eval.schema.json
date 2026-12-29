@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SynthesisEvaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scores", "unsupported_claims", "feedback"],
+  "properties": {
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grounding", "coverage", "actionability"],
+      "properties": {
+        "grounding": {"type": "number"},
+        "coverage": {"type": "number"},
+        "actionability": {"type": "number"}
+      }
+    },
+    "unsupported_claims": {"type": "array", "items": {"type": "string"}},
+    "feedback": {"type": "string"}
+  }
+}

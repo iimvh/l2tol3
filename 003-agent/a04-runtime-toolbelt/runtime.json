@@ -1,0 +1,38 @@
+{
+  "model": "gpt-5.6-luna",
+  "effort": "low",
+  "runtime": "raw loop tự viết trong ../agent/loop.py + Codex CLI làm model",
+  "why_raw_loop": [
+    "Cần kiểm soát trực tiếp stop reason, max turns, token budget, deadline và repeat guard để làm bằng chứng A01/A03/A08",
+    "Cần hook và permission do code quyết định, không phụ thuộc cấu hình harness",
+    "Bộ tool nhỏ, chạy local, không cần thêm framework"
+  ],
+  "default_mode": "plan",
+  "modes": {
+    "plan": ["list_files", "read_file", "search", "run_tests", "update_plan", "delegate"],
+    "execute": ["list_files", "read_file", "search", "run_tests", "update_plan", "delegate", "write_file", "run_shell"]
+  },
+  "tools": {
+    "list_files": {"why": "biết workspace có file nào, tránh đoán đường dẫn"},
+    "read_file": {"why": "đọc nội dung khi cần, có cắt bớt để giữ ngữ cảnh nhỏ"},
+    "search": {"why": "tìm chuỗi trong workspace thay vì đọc hết file"},
+    "run_tests": {"why": "kiểm chứng sửa lỗi bằng kết quả pytest thật"},
+    "update_plan": {"why": "lưu kế hoạch ra plan.md/state.json"},
+    "delegate": {"why": "giao việc đọc log lớn cho subagent có ngữ cảnh riêng"},
+    "write_file": {"why": "chỉ mở ở mode execute, cần người duyệt"},
+    "run_shell": {"why": "chỉ dùng cho pytest, hook chặn lệnh khác"},
+    "delete_file": {"why": "giữ trong danh sách nhưng luôn bị từ chối ở cấu hình này"}
+  },
+  "limits": {
+    "max_turns": 8,
+    "max_tokens": 30000,
+    "deadline_sec": 240,
+    "context_limit_tokens": 2500,
+    "repeat_limit": 3
+  },
+  "approval": {
+    "write_file": "ask",
+    "run_shell": "ask",
+    "delete_file": "deny"
+  }
+}
