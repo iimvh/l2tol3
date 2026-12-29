@@ -279,3 +279,21 @@ def orchestrate(task, workspace, out_dir, evaluate_flag=False, use_router=True,
 
     (out_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result
+
+
+if __name__ == "__main__":
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--task", required=True)
+    ap.add_argument("--workspace", default=str(HERE / "demo"))
+    ap.add_argument("--out", default=str(HERE / "out"))
+    ap.add_argument("--evaluate", action="store_true")
+    args = ap.parse_args()
+    res = orchestrate(args.task, Path(args.workspace).resolve(), args.out, evaluate_flag=args.evaluate,
+                      log_path=Path(args.out) / "trace.jsonl")
+    print(json.dumps({
+        "pattern": res.get("pattern"),
+        "workers": [{"id": w.get("id"), "ok": w.get("ok"), "attempts": w.get("attempts")} for w in res.get("workers", [])],
+        "synthesis": res.get("best_synthesis") or res.get("synthesis"),
+    }, ensure_ascii=True))
