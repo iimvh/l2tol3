@@ -1,0 +1,3 @@
+- `003-agent/agent/loop.py:236,262` — **Trung bình** — Khi `--resume`, `started` được đặt lại, nên `deadline-sec` chỉ giới hạn phiên resume hiện tại và có thể vượt tổng thời gian dự kiến.
+- `003-agent/agent/loop.py:259,274-279` — **Trung bình** — Chỉ kiểm tra ngân sách token trước khi gọi model; một lượt prompt/output lớn vẫn có thể làm tổng `tokens` vượt `max_tokens`.
+- `003-agent/tools.py:15,110-124` — **Cao** — `delete_file` được mô tả là luôn bị từ chối nhưng vẫn nằm trong `RUNNERS` và thực thi nếu hook cho phép; thiếu lớp chặn bắt buộc ở runner.
