@@ -1,0 +1,9 @@
+{
+  "status": "stopped",
+  "stopped_at": "gate_router",
+  "error": "router thiếu field confidence",
+  "route": {
+    "category": "bug",
+    "reason": "Ticket bị crash nên xếp vào bug"
+  }
+}

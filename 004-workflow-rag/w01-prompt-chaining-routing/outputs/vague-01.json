@@ -1,0 +1,10 @@
+{
+  "status": "escalated",
+  "stopped_at": "router",
+  "route": {
+    "category": "other",
+    "confidence": 0.99,
+    "reason": "Ticket quá mơ hồ, chỉ nêu có vấn đề nhưng không mô tả lỗi hay yêu cầu cụ thể."
+  },
+  "reason": "category ngoài bug/feature"
+}

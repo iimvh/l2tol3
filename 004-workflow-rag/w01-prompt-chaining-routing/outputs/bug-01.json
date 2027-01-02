@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "route": {
+    "category": "bug",
+    "confidence": 0.99,
+    "reason": "Mô tả lỗi crash hiện có khi bấm Thanh toán và yêu cầu sửa lỗi."
+  },
+  "tests": {
+    "category": "bug",
+    "tests": [
+      {
+        "id": "TC-1",
+        "title": "Không crash khi bấm Thanh toán trên iOS 17",
+        "steps": [
+          "Mở màn hình checkout trên thiết bị chạy iOS 17",
+          "Bấm nút \"Thanh toán\""
+        ],
+        "expected": "Ứng dụng không bị crash hoặc thoát ra; kết quả tiếp theo sau khi bấm nút cần được xác nhận vì ticket không nêu rõ luồng xử lý mong đợi."
+      }
+    ]
+  }
+}

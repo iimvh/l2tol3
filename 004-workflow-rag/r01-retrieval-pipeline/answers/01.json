@@ -1,0 +1,40 @@
+{
+  "question": "Ngày đầu tiên mình cần nhận gì từ IT và gặp ai?",
+  "result": {
+    "found": true,
+    "answer": "Bạn cần nhận laptop từ bộ phận IT và gặp buddy được phân công. [01-gioi-thieu#s2]",
+    "citations": [
+      "01-gioi-thieu#s2"
+    ]
+  },
+  "retrieved": [
+    {
+      "id": "01-gioi-thieu#s2",
+      "source": "01-gioi-thieu.md",
+      "section": "Ngày đầu tiên cần làm gì",
+      "updated": "2026-11-20",
+      "score": 0.8405
+    },
+    {
+      "id": "02-tai-khoan-va-quyen#s1",
+      "source": "02-tai-khoan-va-quyen.md",
+      "section": "Tài khoản bắt buộc",
+      "updated": "2026-12-05",
+      "score": 0.5024
+    },
+    {
+      "id": "05-nghi-phep-va-phuc-loi#s3",
+      "source": "05-nghi-phep-va-phuc-loi.md",
+      "section": "Phúc lợi cơ bản",
+      "updated": "2026-11-28",
+      "score": 0.2748
+    }
+  ],
+  "meta": {
+    "elapsed_ms": 32618,
+    "model": "gpt-5.6-luna",
+    "effort": "low",
+    "input_tokens": 12939,
+    "output_tokens": 59
+  }
+}

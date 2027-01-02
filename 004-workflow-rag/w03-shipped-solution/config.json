@@ -1,0 +1,9 @@
+{
+  "app": "release-notes-assistant",
+  "version": "1.0.0",
+  "owner": "iimvh",
+  "model": "gpt-5.6-luna",
+  "effort": "low",
+  "prompt_version": "v1",
+  "kill_switch_file": "KILL_SWITCH"
+}

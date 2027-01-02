@@ -1,0 +1,37 @@
+[
+  {
+    "id": "E01",
+    "changes": "- Thêm nút Xuất CSV ở trang đơn hàng\n- Sửa lỗi crash khi bấm Thanh toán trên iOS 17\n- API /v1/orders cũ bị thay bằng /v2/orders, client cũ cần cập nhật",
+    "expect_http": 200,
+    "must_include": ["CSV", "thanh toán", "iOS"],
+    "note": "Có đủ breaking, feature, fix"
+  },
+  {
+    "id": "E02",
+    "changes": "- Sửa lỗi timeout khi tải báo cáo tháng\n- Sửa lỗi sai định dạng ngày trong email nhắc nợ",
+    "expect_http": 200,
+    "must_include": ["báo cáo", "email"],
+    "note": "Chỉ có fix"
+  },
+  {
+    "id": "E03",
+    "changes": "Có vài thay đổi nhỏ, đội tự xem giúp mình.",
+    "expect_http": 200,
+    "must_include": [],
+    "note": "Mơ hồ, không đủ nội dung để viết release notes cụ thể"
+  },
+  {
+    "id": "E04",
+    "changes": "- refactor internal helper\n- update dependencies",
+    "expect_http": 200,
+    "must_include": [],
+    "note": "Thay đổi nội bộ, không bịa tính năng người dùng"
+  },
+  {
+    "id": "E05",
+    "changes": "   ",
+    "expect_http": 400,
+    "must_include": [],
+    "note": "Input rỗng bị chặn ở cửa vào, không gọi model"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "id": "TC-1",
+      "ac": ["AC-1"],
+      "title": "Huỷ đơn đang chờ xử lý trong vòng 30 phút",
+      "type": "happy",
+      "steps": [
+        "Tạo một đơn hàng mới và ghi nhận thời điểm tạo đơn.",
+        "Đảm bảo đơn ở trạng thái \"Chờ xử lý\" và thực hiện yêu cầu huỷ trước thời điểm tạo đơn 30 phút.",
+        "Xác nhận thao tác huỷ."
+      ],
+      "expected": "Đơn hàng được huỷ thành công khi vẫn ở trạng thái \"Chờ xử lý\" và thời gian từ lúc tạo đơn chưa vượt quá 30 phút."
+    },
+    {
+      "id": "TC-2",
+      "ac": ["AC-2"],
+      "title": "Không thể huỷ đơn sau 30 phút",
+      "type": "negative",
+      "steps": [
+        "Tạo một đơn hàng mới và chờ đến khi đã quá 30 phút kể từ thời điểm tạo đơn.",
+        "Mở giao diện chi tiết đơn hàng.",
+        "Gửi yêu cầu huỷ đơn qua API."
+      ],
+      "expected": "Nút huỷ không hiển thị trên giao diện và API từ chối yêu cầu với mã HTTP 409."
+    },
+    {
+      "id": "TC-3",
+      "ac": ["AC-3"],
+      "title": "Chuyển trạng thái và tạo yêu cầu hoàn tiền sau khi huỷ",
+      "type": "happy",
+      "steps": [
+        "Huỷ thành công một đơn hàng đủ điều kiện huỷ trong vòng 30 phút.",
+        "Kiểm tra trạng thái đơn hàng ngay sau khi thao tác huỷ.",
+        "Kiểm tra hệ thống hoàn tiền trong vòng 1 ngày làm việc kể từ khi huỷ."
+      ],
+      "expected": "Trạng thái đơn chuyển sang \"Đã huỷ\" và một yêu cầu hoàn tiền được tạo trong vòng 1 ngày làm việc."
+    }
+  ]
+}

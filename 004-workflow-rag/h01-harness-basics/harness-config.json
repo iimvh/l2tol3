@@ -1,0 +1,25 @@
+{
+  "harness": "003-agent/agent/loop.py",
+  "mode": "execute",
+  "approve": [],
+  "limits": {
+    "max_turns": 3,
+    "max_tokens": 30000,
+    "deadline_sec": 240,
+    "context_limit": 2500
+  },
+  "permissions": {
+    "allow": ["list_files", "read_file", "search", "run_tests", "update_plan", "delegate"],
+    "ask": ["write_file", "run_shell"],
+    "deny": ["delete_file"],
+    "protected_paths": [".git", "test_*.py", "*_test.py"],
+    "shell_allow": ["python -m pytest", "py -m pytest"],
+    "shell_deny_patterns": ["rm -rf", "del /f", "format ", "kubectl delete"]
+  },
+  "tested": {
+    "permission_matrix": "logs/permission-matrix.txt",
+    "limit_run": "logs/limit-run.jsonl",
+    "real_model_write_blocked": "../../003-agent/a06-guardrails/logs/write-without-approval.jsonl",
+    "real_model_write_allowed": "../../003-agent/a01-agent-loop/logs/normal-run.jsonl"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "faithful": { "type": "boolean" },
+    "citation_valid": { "type": "boolean" },
+    "abstained": { "type": "boolean" },
+    "unsupported_claims": { "type": "array", "items": { "type": "string" } },
+    "reason": { "type": "string" }
+  },
+  "required": ["faithful", "citation_valid", "abstained", "unsupported_claims", "reason"],
+  "additionalProperties": false
+}

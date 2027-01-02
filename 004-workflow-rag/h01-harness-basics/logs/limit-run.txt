@@ -1,0 +1,8 @@
+{
+  "status": "stopped",
+  "stop_reason": "max_turns",
+  "turns": 1,
+  "tool_calls": 1,
+  "max_turns": 1,
+  "output_created": false
+}

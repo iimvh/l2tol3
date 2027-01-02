@@ -1,0 +1,5 @@
+<skills_instructions>
+- `r7` = `D:/github.com.iimvh/l2tol3/.tmp/rank4-work/h02/host/.agents/skills`
+### Available skills
+- testcase-writer: (file: r7/testcase-writer/SKILL.md)
+</skills_instructions>

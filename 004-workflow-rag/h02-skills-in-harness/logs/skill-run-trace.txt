@@ -1,0 +1,91 @@
+[assistant] Tôi sẽ đọc hướng dẫn `testcase-writer`, kiểm tra `story.md`, sau đó tạo `out/cases.json` và render `out/cases.md` theo đúng quy trình của skill.
+
+[fastsh:run] status=failed output_chars=140
+cmd: cat 'C:/Users/hac/.agents/skills/testcase-writer/SKILL.md' && printf '\n--- STORY ---\n' && cat story.md
+out:
+cat: C:/Users/hac/.agents/skills/testcase-writer/SKILL.md: The system cannot find the path specified. (os error 3)
+[0ms · built-in · exit 1]
+
+[fastsh:run] status=completed output_chars=2933
+cmd: cat 'D:/github.com.iimvh/l2tol3/.tmp/rank4-work/h02/host/.agents/skills/testcase-writer/SKILL.md' && printf '\n--- STORY ---\n' && cat story.md
+out:
+---
+name: testcase-writer
+description: Viết acceptance test case từ user story, ticket hoặc danh sách acceptance criteria thành JSON đúng schema và bảng Markdown có phủ đủ từng AC. Dùng khi cần tạo mới hoặc kiểm tra, duyệt bộ test case hiện có (ví dụ out/cases.json) xem đã phủ hết acceptance criteria chưa. Không dùng khi muốn viết hoặc chạy code kiểm thử tự động (unit test, pytest, Playwright, Selenium) hay giải thích lý thuyết kiểm thử.
+metadata:
+  owner: iimvh
+  version: 1.1.0
+---
+
+# Viết acceptance test case
+
+Biến user story hoặc requirement thành bộ test case JSON đúng schema, kiểm bằng `scripts/validate_cases.py`, rồi render bảng Markdown bằng `scripts/render_cases.py`. Các đường dẫn script tính từ thư mục chứa SKILL.md này.
+
+## Quy trình mặc định
+
+1. Xác định input: file requirement người dùng đưa, hoặc nội dung họ dán. Nếu không có requirement hoặc không đọc được file, hỏi lại. Không tự bịa requirement, endpoint hay field name.
+2. Đọc requirement và liệt kê các ac
+
+[assistant] Đã xác định 3 acceptance criteria trong story. Tôi đang đối chiếu schema và script cố định của skill để tạo JSON hợp lệ, rồi sẽ validate trước khi render Markdown.
+
+[fastsh:run] status=completed output_chars=1416
+cmd: cat 'D:/github.com.iimvh/l2tol3/.tmp/rank4-work/h02/host/.agents/skills/testcase-writer/assets/cases.schema.json' && printf '\n--- FILES ---\n' && ls -la && ls -la out 2>/dev/null || true
+out:
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcceptanceTestCases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cases"],
+  "properties": {
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ac", "title", "type", "steps", "expected"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^TC-[1-9][0-9]*$" },
+          "ac": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^AC-[1-9][0-9]*$" }
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["happy", "negative", "edge"] },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "expected": { "type": "string", "minLength": 1 
+
+[file_change] [{"path": "D:\\github.com.iimvh\\l2tol3\\.tmp\\rank4-work\\h02\\host\\out\\cases.json", "kind": "add"}]
+
+[fastsh:run] status=completed output_chars=40
+cmd: python 'D:/github.com.iimvh/l2tol3/.tmp/rank4-work/h02/host/.agents/skills/testcase-writer/scripts/validate_cases.py' out/cases.json AC-1,AC-2,AC-3
+out:
+OK 3 case, phu 3/3 AC
+[86ms · external]
+
+[fastsh:run] status=completed output_chars=1202
+cmd: python 'D:/github.com.iimvh/l2tol3/.tmp/rank4-work/h02/host/.agents/skills/testcase-writer/scripts/render_cases.py' out/cases.json out/cases.md && printf '\n--- RENDERED ---\n' && cat out/cases.md
+out:
+da ghi out\cases.md 3 case
+
+--- RENDERED ---
+| ID | AC | Loai | Tieu de | Cac buoc | Ket qua mong doi |
+|---|---|---|---|---|---|
+| TC-1 | AC-1 | happy | Huỷ đơn đang chờ xử lý trong vòng 30 phút | 1. Tạo một đơn hàng mới và ghi nhận thời điểm tạo đơn.<br>2. Đảm bảo đơn ở trạng thái "Chờ xử lý" và thực hiện yêu cầu huỷ trước thời điểm tạo đơn 30 phút.<br>3. Xác nhận thao tác huỷ. | Đơn hàng được huỷ thành công khi vẫn ở trạng thái "Chờ xử lý" và thời gian từ lúc tạo đơn chưa vượt quá 30 phút. |
+| TC-2 | AC-2 | negative | Không thể huỷ đơn sau 30 phút | 1. Tạo một đơn hàng mới và chờ đến khi đã quá 30 phút kể từ thời điểm tạo đơn.<br>2. Mở giao diện chi tiết đơn hàng.<br>3. Gửi yêu cầu huỷ đơn qua API. | Nút huỷ không hiển thị trên giao diện và API từ chối yêu cầu với mã HTTP 409. |
+| TC-3 | AC-3 | happy | Chuyển trạng thái và tạo yêu cầu hoàn tiền sau khi huỷ | 1. Huỷ thành công một đơn hàng đủ điều kiện huỷ trong vòng 30 phút.<br>2. Kiểm tra trạng thái đơn hàng ngay sau khi thao 
+
+[assistant] Đã hoàn tất:
+
+- 3 acceptance test case, phủ đủ AC-1, AC-2, AC-3.
+- Validator: `OK 3 case, phu 3/3 AC`
+- [out/cases.json](D:/github.com.iimvh/l2tol3/.tmp/rank4-work/h02/host/out/cases.json)
+- [out/cases.md](D:/github.com.iimvh/l2tol3/.tmp/rank4-work/h02/host/out/cases.md)
+
+[turn.completed] usage={"input_tokens": 131389, "cached_input_tokens": 121406, "cache_write_input_tokens": 0, "output_tokens": 1558, "reasoning_output_tokens": 120}

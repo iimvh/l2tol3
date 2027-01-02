@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "status": { "type": "string", "enum": ["ok", "insufficient_input"] },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "breaking": { "type": "array", "items": { "type": "string" } },
+    "features": { "type": "array", "items": { "type": "string" } },
+    "fixes": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["status", "title", "summary", "breaking", "features", "fixes"],
+  "additionalProperties": false
+}

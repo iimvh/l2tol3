@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "found": { "type": "boolean" },
+    "answer": { "type": "string" },
+    "citations": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["found", "answer", "citations"],
+  "additionalProperties": false
+}

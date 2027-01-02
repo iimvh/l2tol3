@@ -1,0 +1,40 @@
+{
+  "question": "Khi phải rollback bản phát hành lỗi thì dùng lệnh gì và thông báo ở đâu?",
+  "result": {
+    "found": true,
+    "answer": "Dùng lệnh `deploy rollback <service> <version>` để quay về bản trước, sau đó thông báo ngay trong kênh `#ops`, ghi rõ phiên bản quay về và thời điểm. [04-release-va-su-co#s2]",
+    "citations": [
+      "04-release-va-su-co#s2"
+    ]
+  },
+  "retrieved": [
+    {
+      "id": "04-release-va-su-co#s2",
+      "source": "04-release-va-su-co.md",
+      "section": "Rollback khi bản phát hành lỗi",
+      "updated": "2026-12-18",
+      "score": 0.8675
+    },
+    {
+      "id": "04-release-va-su-co#s1",
+      "source": "04-release-va-su-co.md",
+      "section": "Lịch và điều kiện phát hành",
+      "updated": "2026-12-18",
+      "score": 0.5735
+    },
+    {
+      "id": "03-moi-truong-dev#s3",
+      "source": "03-moi-truong-dev.md",
+      "section": "Kiểm thử và CI",
+      "updated": "2026-12-12",
+      "score": 0.4231
+    }
+  ],
+  "meta": {
+    "elapsed_ms": 23134,
+    "model": "gpt-5.6-luna",
+    "effort": "low",
+    "input_tokens": 12565,
+    "output_tokens": 83
+  }
+}

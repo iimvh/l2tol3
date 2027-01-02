@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "scores": {
+      "type": "object",
+      "properties": {
+        "test_coverage": { "type": "number" },
+        "security_coverage": { "type": "number" },
+        "evidence": { "type": "number" },
+        "cross_check": { "type": "number" }
+      },
+      "required": ["test_coverage", "security_coverage", "evidence", "cross_check"],
+      "additionalProperties": false
+    },
+    "total": { "type": "number" },
+    "decision": { "type": "string", "enum": ["ship", "changes_requested", "block"] },
+    "conflicts": { "type": "array", "items": { "type": "string" } },
+    "rationale": { "type": "string" }
+  },
+  "required": ["scores", "total", "decision", "conflicts", "rationale"],
+  "additionalProperties": false
+}

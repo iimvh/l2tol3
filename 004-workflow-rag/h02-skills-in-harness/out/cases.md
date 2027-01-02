@@ -1,0 +1,5 @@
+| ID | AC | Loai | Tieu de | Cac buoc | Ket qua mong doi |
+|---|---|---|---|---|---|
+| TC-1 | AC-1 | happy | Huỷ đơn đang chờ xử lý trong vòng 30 phút | 1. Tạo một đơn hàng mới và ghi nhận thời điểm tạo đơn.<br>2. Đảm bảo đơn ở trạng thái "Chờ xử lý" và thực hiện yêu cầu huỷ trước thời điểm tạo đơn 30 phút.<br>3. Xác nhận thao tác huỷ. | Đơn hàng được huỷ thành công khi vẫn ở trạng thái "Chờ xử lý" và thời gian từ lúc tạo đơn chưa vượt quá 30 phút. |
+| TC-2 | AC-2 | negative | Không thể huỷ đơn sau 30 phút | 1. Tạo một đơn hàng mới và chờ đến khi đã quá 30 phút kể từ thời điểm tạo đơn.<br>2. Mở giao diện chi tiết đơn hàng.<br>3. Gửi yêu cầu huỷ đơn qua API. | Nút huỷ không hiển thị trên giao diện và API từ chối yêu cầu với mã HTTP 409. |
+| TC-3 | AC-3 | happy | Chuyển trạng thái và tạo yêu cầu hoàn tiền sau khi huỷ | 1. Huỷ thành công một đơn hàng đủ điều kiện huỷ trong vòng 30 phút.<br>2. Kiểm tra trạng thái đơn hàng ngay sau khi thao tác huỷ.<br>3. Kiểm tra hệ thống hoàn tiền trong vòng 1 ngày làm việc kể từ khi huỷ. | Trạng thái đơn chuyển sang "Đã huỷ" và một yêu cầu hoàn tiền được tạo trong vòng 1 ngày làm việc. |

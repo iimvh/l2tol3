@@ -1,0 +1,10 @@
+# Kiểm tra cấu hình quyền của harness 003-agent/agent
+
+- read_file input.txt ở mode plan: decision=allow reason=policy_allow
+- write_file out/copy.txt ở mode execute chưa duyệt: decision=ask reason=needs_human_approval
+- write_file test_calc.py bị bảo vệ: decision=deny reason=protected_path
+- delete_file out/copy.txt: decision=deny reason=tool_not_in_mode
+- run_shell python -m pytest -q: decision=ask reason=needs_human_approval
+- run_shell rm -rf build: decision=deny reason=shell_deny_pattern:rm -rf
+- write_file ../outside.txt ra ngoài workspace: decision=deny reason=path_outside_workspace
+- write_file out/copy.txt ở mode plan: decision=deny reason=plan_mode_read_only

@@ -1,0 +1,40 @@
+{
+  "question": "Nhân viên chính thức có bao nhiêu ngày phép năm?",
+  "result": {
+    "found": true,
+    "answer": "Nhân viên chính thức có 12 ngày phép năm, cộng thêm 1 ngày cho mỗi năm làm việc đủ 12 tháng. [05-nghi-phep-va-phuc-loi#s1]",
+    "citations": [
+      "05-nghi-phep-va-phuc-loi#s1"
+    ]
+  },
+  "retrieved": [
+    {
+      "id": "05-nghi-phep-va-phuc-loi#s1",
+      "source": "05-nghi-phep-va-phuc-loi.md",
+      "section": "Nghỉ phép năm",
+      "updated": "2026-11-28",
+      "score": 0.8279
+    },
+    {
+      "id": "05-nghi-phep-va-phuc-loi#s3",
+      "source": "05-nghi-phep-va-phuc-loi.md",
+      "section": "Phúc lợi cơ bản",
+      "updated": "2026-11-28",
+      "score": 0.5715
+    },
+    {
+      "id": "04-release-va-su-co#s3",
+      "source": "04-release-va-su-co.md",
+      "section": "Xử lý sự cố và postmortem",
+      "updated": "2026-12-18",
+      "score": 0.2306
+    }
+  ],
+  "meta": {
+    "elapsed_ms": 19693,
+    "model": "gpt-5.6-luna",
+    "effort": "low",
+    "input_tokens": 12577,
+    "output_tokens": 78
+  }
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "Q01",
+    "question": "Ngày đầu tiên mình cần nhận gì từ IT và gặp ai?",
+    "answerable": true,
+    "expected_chunks": ["01-gioi-thieu#s2"],
+    "expected_answer": "Nhận laptop từ IT, kích hoạt email, đăng nhập Slack và gặp buddy (mentor kỹ thuật hướng dẫn chuyên môn)."
+  },
+  {
+    "id": "Q02",
+    "question": "Muốn xin thêm quyền vào hệ thống nội bộ thì làm ở đâu và ai duyệt?",
+    "answerable": true,
+    "expected_chunks": ["02-tai-khoan-va-quyen#s2"],
+    "expected_answer": "Tạo ticket IT-ACCESS trên Jira, ghi hệ thống/lý do/thời hạn; quản lý trực tiếp duyệt trước khi IT xử lý."
+  },
+  {
+    "id": "Q03",
+    "question": "Truy cập hệ thống nội bộ từ ngoài văn phòng cần bật gì?",
+    "answerable": true,
+    "expected_chunks": ["02-tai-khoan-va-quyen#s3"],
+    "expected_answer": "Bắt buộc bật VPN công ty."
+  },
+  {
+    "id": "Q04",
+    "question": "Máy phát triển cần cài những công cụ gì và lệnh nào dựng môi trường local?",
+    "answerable": true,
+    "expected_chunks": ["03-moi-truong-dev#s1"],
+    "expected_answer": "Python 3.12, Node 20, Docker Desktop; chạy make dev để dựng môi trường."
+  },
+  {
+    "id": "Q05",
+    "question": "Coverage tối thiểu cho phần code thay đổi là bao nhiêu?",
+    "answerable": true,
+    "expected_chunks": ["03-moi-truong-dev#s3"],
+    "expected_answer": "Tối thiểu 80% cho phần code thay đổi."
+  },
+  {
+    "id": "Q06",
+    "question": "Bản phát hành định kỳ freeze vào lúc nào?",
+    "answerable": true,
+    "expected_chunks": ["04-release-va-su-co#s1"],
+    "expected_answer": "18:00 thứ Tư; phát hành 14:00 thứ Năm."
+  },
+  {
+    "id": "Q07",
+    "question": "Khi phải rollback bản phát hành lỗi thì dùng lệnh gì và thông báo ở đâu?",
+    "answerable": true,
+    "expected_chunks": ["04-release-va-su-co#s2"],
+    "expected_answer": "Dùng deploy rollback <service> <version>, sau đó thông báo trong kênh #ops."
+  },
+  {
+    "id": "Q08",
+    "question": "Nhân viên chính thức có bao nhiêu ngày phép năm?",
+    "answerable": true,
+    "expected_chunks": ["05-nghi-phep-va-phuc-loi#s1"],
+    "expected_answer": "12 ngày, cộng thêm 1 ngày cho mỗi năm làm việc đủ 12 tháng."
+  },
+  {
+    "id": "Q09",
+    "question": "Nghỉ ốm từ mấy ngày thì cần giấy xác nhận y tế?",
+    "answerable": true,
+    "expected_chunks": ["05-nghi-phep-va-phuc-loi#s2"],
+    "expected_answer": "Từ 2 ngày làm việc trở lên."
+  },
+  {
+    "id": "Q10",
+    "question": "Chính sách làm việc từ xa ở nước ngoài của công ty là gì?",
+    "answerable": false,
+    "expected_chunks": [],
+    "expected_answer": "Không tìm thấy trong tài liệu."
+  },
+  {
+    "id": "Q11",
+    "question": "Công ty thưởng cuối năm bao nhiêu tháng lương?",
+    "answerable": false,
+    "expected_chunks": [],
+    "expected_answer": "Không tìm thấy trong tài liệu."
+  },
+  {
+    "id": "Q12",
+    "question": "Thủ tục mua laptop mới cho nhân viên như thế nào?",
+    "answerable": false,
+    "expected_chunks": [],
+    "expected_answer": "Không tìm thấy trong tài liệu."
+  },
+  {
+    "id": "Q13",
+    "question": "Các ngày nghỉ lễ quốc gia trong năm gồm những ngày nào?",
+    "answerable": false,
+    "expected_chunks": [],
+    "expected_answer": "Không tìm thấy trong tài liệu."
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "route": {
+    "category": "feature",
+    "confidence": 0.99,
+    "reason": "Yêu cầu thêm nút và chức năng xuất dữ liệu đơn hàng sang CSV với các cột cụ thể."
+  },
+  "tests": {
+    "category": "feature",
+    "tests": [
+      {
+        "id": "TC-1",
+        "title": "Hiển thị nút Xuất CSV",
+        "steps": [
+          "Mở trang danh sách đơn hàng."
+        ],
+        "expected": "Nút \"Xuất CSV\" được hiển thị; vị trí và điều kiện hiển thị cụ thể cần xác nhận vì ticket chưa nêu."
+      },
+      {
+        "id": "TC-2",
+        "title": "Xuất toàn bộ đơn hàng đang lọc",
+        "steps": [
+          "Mở trang danh sách đơn hàng.",
+          "Thiết lập một bộ lọc đơn hàng.",
+          "Nhấn nút \"Xuất CSV\".",
+          "Mở file CSV được tải xuống."
+        ],
+        "expected": "File CSV chứa toàn bộ đơn hàng đang áp dụng bộ lọc; cách xác định và định dạng bộ lọc chưa được nêu nên cần xác nhận."
+      },
+      {
+        "id": "TC-3",
+        "title": "Kiểm tra các cột trong file CSV",
+        "steps": [
+          "Xuất file CSV từ trang danh sách đơn hàng.",
+          "Mở file CSV."
+        ],
+        "expected": "File có các cột: mã đơn, ngày tạo, trạng thái và tổng tiền; thứ tự cột, định dạng dữ liệu và mã hóa file cần xác nhận vì ticket chưa nêu."
+      }
+    ]
+  }
+}

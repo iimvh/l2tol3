@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "category": { "type": "string", "enum": ["bug", "feature"] },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "expected": { "type": "string" }
+        },
+        "required": ["id", "title", "steps", "expected"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["category", "tests"],
+  "additionalProperties": false
+}

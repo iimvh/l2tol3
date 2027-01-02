@@ -1,0 +1,180 @@
+{
+  "run_at": "2027-01-01T23:12:51-05:00",
+  "label": "timeout",
+  "branch_results": {
+    "test": null,
+    "security": {
+      "branch": "security",
+      "verdict": "fail",
+      "findings": [
+        {
+          "id": "SEC-001",
+          "severity": "critical",
+          "file": "checkout/refund.py",
+          "line": 5,
+          "issue": "SQL injection: order_id and amount are interpolated directly into an UPDATE statement. An attacker can alter the query and potentially modify unauthorized orders or data.",
+          "suggestion": "Use a parameterized query, e.g. UPDATE orders SET refunded = ? WHERE id = ?, and validate order_id's type/format."
+        },
+        {
+          "id": "SEC-002",
+          "severity": "high",
+          "file": "checkout/refund.py",
+          "line": 4,
+          "issue": "No authorization check is performed; the user argument is unused, so any caller may refund any order.",
+          "suggestion": "Resolve the caller's identity and enforce authorization against the order owner or an explicit refund permission before updating."
+        },
+        {
+          "id": "SEC-003",
+          "severity": "high",
+          "file": "checkout/refund.py",
+          "line": 4,
+          "issue": "The refund amount is not validated against numeric type, non-negativity, order total, or previously refunded amount. This permits negative values, over-refunds, and potentially precision/integrity errors.",
+          "suggestion": "Parse using a fixed-precision decimal/integer minor-unit representation, require amount > 0, and atomically enforce refunded + amount <= total (and any business limits)."
+        },
+        {
+          "id": "SEC-004",
+          "severity": "medium",
+          "file": "checkout/refund.py",
+          "line": 6,
+          "issue": "The operation is not idempotent and does not check affected rows or prior refund state. Retries can apply duplicate refunds, while nonexistent or unauthorized order IDs still produce success.",
+          "suggestion": "Use an idempotency key with a unique constraint, perform the authorization/state/amount check and update in one transaction, verify rowcount, and return failure when no eligible order is updated."
+        },
+        {
+          "id": "SEC-005",
+          "severity": "medium",
+          "file": "checkout/refund.py",
+          "line": 7,
+          "issue": "No audit trail is recorded for the refund, including actor, amount, order, timestamp, and outcome, weakening accountability and fraud investigation.",
+          "suggestion": "Write an append-only refund/audit record in the same transaction, including user identity, order ID, amount, idempotency key, timestamp, and result."
+        }
+      ],
+      "summary": "The new refund implementation has critical SQL injection exposure and lacks authorization, amount/integrity validation, idempotency, and auditability."
+    }
+  },
+  "branch_meta": {
+    "test": {
+      "timeout": true,
+      "elapsed_ms": 1267,
+      "timeout_s": 1
+    },
+    "security": {
+      "timeout": false,
+      "elapsed_ms": 28913,
+      "model": "gpt-5.6-luna",
+      "effort": "low",
+      "input_tokens": 12380,
+      "output_tokens": 588
+    }
+  },
+  "comparison": {
+    "missing_branches": [
+      "test"
+    ],
+    "counts": {
+      "test": 0,
+      "security": 5
+    },
+    "verdicts": {
+      "test": "missing",
+      "security": "fail"
+    },
+    "overlap_groups": [],
+    "same_location_cross_branch": [],
+    "unique_high_or_critical": {
+      "test": 0,
+      "security": 3
+    },
+    "conflicts_detected": [
+      "thiếu kết quả nhánh: test"
+    ],
+    "cost": {
+      "test": {
+        "elapsed_ms": 1267,
+        "input_tokens": null,
+        "output_tokens": null,
+        "timeout": true
+      },
+      "security": {
+        "elapsed_ms": 28913,
+        "input_tokens": 12380,
+        "output_tokens": 588,
+        "timeout": false
+      },
+      "total_elapsed_ms": 30180
+    }
+  },
+  "merged_findings": [
+    {
+      "severity": "critical",
+      "file": "checkout/refund.py",
+      "line": 5,
+      "issue": "SQL injection: order_id and amount are interpolated directly into an UPDATE statement. An attacker can alter the query and potentially modify unauthorized orders or data.",
+      "suggestion": "Use a parameterized query, e.g. UPDATE orders SET refunded = ? WHERE id = ?, and validate order_id's type/format.",
+      "sources": [
+        "security"
+      ],
+      "corroborated": false
+    },
+    {
+      "severity": "high",
+      "file": "checkout/refund.py",
+      "line": 4,
+      "issue": "No authorization check is performed; the user argument is unused, so any caller may refund any order.",
+      "suggestion": "Resolve the caller's identity and enforce authorization against the order owner or an explicit refund permission before updating.",
+      "sources": [
+        "security"
+      ],
+      "corroborated": false
+    },
+    {
+      "severity": "high",
+      "file": "checkout/refund.py",
+      "line": 4,
+      "issue": "The refund amount is not validated against numeric type, non-negativity, order total, or previously refunded amount. This permits negative values, over-refunds, and potentially precision/integrity errors.",
+      "suggestion": "Parse using a fixed-precision decimal/integer minor-unit representation, require amount > 0, and atomically enforce refunded + amount <= total (and any business limits).",
+      "sources": [
+        "security"
+      ],
+      "corroborated": false
+    },
+    {
+      "severity": "medium",
+      "file": "checkout/refund.py",
+      "line": 6,
+      "issue": "The operation is not idempotent and does not check affected rows or prior refund state. Retries can apply duplicate refunds, while nonexistent or unauthorized order IDs still produce success.",
+      "suggestion": "Use an idempotency key with a unique constraint, perform the authorization/state/amount check and update in one transaction, verify rowcount, and return failure when no eligible order is updated.",
+      "sources": [
+        "security"
+      ],
+      "corroborated": false
+    },
+    {
+      "severity": "medium",
+      "file": "checkout/refund.py",
+      "line": 7,
+      "issue": "No audit trail is recorded for the refund, including actor, amount, order, timestamp, and outcome, weakening accountability and fraud investigation.",
+      "suggestion": "Write an append-only refund/audit record in the same transaction, including user identity, order ID, amount, idempotency key, timestamp, and result.",
+      "sources": [
+        "security"
+      ],
+      "corroborated": false
+    }
+  ],
+  "evaluator": {
+    "scores": {
+      "test_coverage": 0,
+      "security_coverage": 3,
+      "evidence": 1,
+      "cross_check": 1
+    },
+    "total": 5,
+    "decision": "block",
+    "conflicts": [
+      "Thiếu kết quả nhánh test; nhánh này timeout nên không thể đánh giá coverage kiểm thử.",
+      "Nhánh security verdict fail và bản gộp còn giữ 3 finding high/critical chưa được xử lý.",
+      "Các finding có file và dòng nhưng không có bằng chứng code trực tiếp; tất cả đều được đánh dấu corroborated=false.",
+      "Đã ghi nhận không có overlap, finding riêng của security và chi phí/timeout, nhưng chưa xử lý được tác động của nhánh test lỗi thời gian."
+    ],
+    "rationale": "Bản gộp giữ đầy đủ 5 finding từ nhánh security và bao phủ SQL injection, authorization và validation số tiền. Tuy nhiên thiếu hẳn nhánh test, bằng chứng code chưa được xác nhận, và còn các finding critical/high chưa xử lý; do đó tổng điểm 5 và quyết định block."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "branch": { "type": "string", "enum": ["test", "security"] },
+    "verdict": { "type": "string", "enum": ["pass", "changes_requested", "fail"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "file": { "type": "string" },
+          "line": { "type": "integer" },
+          "issue": { "type": "string" },
+          "suggestion": { "type": "string" }
+        },
+        "required": ["id", "severity", "file", "line", "issue", "suggestion"],
+        "additionalProperties": false
+      }
+    },
+    "summary": { "type": "string" }
+  },
+  "required": ["branch", "verdict", "findings", "summary"],
+  "additionalProperties": false
+}

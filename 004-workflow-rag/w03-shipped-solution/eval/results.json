@@ -1,0 +1,99 @@
+[
+  {
+    "id": "E01",
+    "http": 200,
+    "expect_http": 200,
+    "ok": true,
+    "missing": [],
+    "elapsed_ms": 21074,
+    "request_id": "eed837078fc3",
+    "result": {
+      "status": "ok",
+      "title": "Cập nhật đơn hàng và thanh toán",
+      "summary": "Thêm khả năng xuất danh sách đơn hàng dạng CSV. Sửa lỗi thanh toán trên iOS 17 và thay thế API đơn hàng cũ.",
+      "breaking": [
+        "API /v1/orders bị thay bằng /v2/orders; client cũ cần cập nhật."
+      ],
+      "features": [
+        "Thêm nút Xuất CSV ở trang đơn hàng."
+      ],
+      "fixes": [
+        "Sửa lỗi crash khi bấm Thanh toán trên iOS 17."
+      ]
+    },
+    "error": null,
+    "note": "Có đủ breaking, feature, fix"
+  },
+  {
+    "id": "E02",
+    "http": 200,
+    "expect_http": 200,
+    "ok": true,
+    "missing": [],
+    "elapsed_ms": 20868,
+    "request_id": "c5eb8bb2e276",
+    "result": {
+      "status": "ok",
+      "title": "Cải thiện báo cáo và email nhắc nợ",
+      "summary": "Khắc phục lỗi timeout khi tải báo cáo tháng và lỗi định dạng ngày trong email nhắc nợ.",
+      "breaking": [],
+      "features": [],
+      "fixes": [
+        "Sửa lỗi timeout khi tải báo cáo tháng",
+        "Sửa lỗi sai định dạng ngày trong email nhắc nợ"
+      ]
+    },
+    "error": null,
+    "note": "Chỉ có fix"
+  },
+  {
+    "id": "E03",
+    "http": 200,
+    "expect_http": 200,
+    "ok": true,
+    "missing": [],
+    "elapsed_ms": 20241,
+    "request_id": "d8ca1ad97a9c",
+    "result": {
+      "status": "insufficient_input",
+      "title": "Cần bổ sung thay đổi",
+      "summary": "Vui lòng cung cấp danh sách thay đổi cụ thể để viết release notes.",
+      "breaking": [],
+      "features": [],
+      "fixes": []
+    },
+    "error": null,
+    "note": "Mơ hồ, không đủ nội dung để viết release notes cụ thể"
+  },
+  {
+    "id": "E04",
+    "http": 200,
+    "expect_http": 200,
+    "ok": true,
+    "missing": [],
+    "elapsed_ms": 20069,
+    "request_id": "082df40c51c7",
+    "result": {
+      "status": "insufficient_input",
+      "title": "Cần bổ sung thay đổi",
+      "summary": "Danh sách hiện chưa có nội dung người dùng có thể sử dụng để viết release notes.",
+      "breaking": [],
+      "features": [],
+      "fixes": []
+    },
+    "error": null,
+    "note": "Thay đổi nội bộ, không bịa tính năng người dùng"
+  },
+  {
+    "id": "E05",
+    "http": 400,
+    "expect_http": 400,
+    "ok": true,
+    "missing": [],
+    "elapsed_ms": 19,
+    "request_id": "c570c457c78c",
+    "result": {},
+    "error": "changes rỗng",
+    "note": "Input rỗng bị chặn ở cửa vào, không gọi model"
+  }
+]
